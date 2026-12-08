@@ -36,6 +36,6 @@ Published revision: 021b7e03aaef84947e29ec85e935ccf835c39eef
 
 ## Working-tree preservation
 
-Implementation isolated in /private/tmp/textanalysis-redesign-release-20260909. Existing TextContract changes in the original repository excluded from this release. A tracked patch and SHA-256 manifest for 87 pre-existing working files were captured in /private/tmp/textanalysis-brand-sync-backup before synchronization.
+Implementation was isolated in /private/tmp/textanalysis-redesign-release-20260909. Pending work in the original repository was excluded from this release. A tracked patch and SHA-256 manifest for 87 pre-existing working files were captured in /private/tmp/textanalysis-brand-sync-backup before synchronization.
 
 Original worktree synchronized to the published revision. All 13 tracked changes matched the prepared three-way merge; 74 other pre-existing files remained byte-identical. Retained recovery stash: 9bfaff82e7bb17ae4fff7cef70ccb719406a90d5.

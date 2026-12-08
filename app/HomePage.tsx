@@ -82,7 +82,7 @@ const COPY:Record<UiLang,HomeCopy>={
     methodTitle:"Useful numbers, with the method left visible",
     methods:[
       {title:"Transparent calculations",description:"Counts, percentages, and per-1,000 rates stay visible so you can verify what each result means."},
-      {title:"Private by design",description:"Pasted text stays in your browser for standard analysis. URL analysis uses the site’s API without storing the inputs. TextContract sends your source and brief to Nebius."},
+      {title:"Private by design",description:"Pasted text stays in your browser for standard analysis. URL analysis uses the site’s API without storing the inputs."},
       {title:"Made for comparison",description:"Normalize texts of different lengths and compare drafts, pages, or versions using the same settings."},
       {title:"No optimization score",description:"The tools expose patterns and repetition without pretending that one percentage determines content quality."},
     ],
@@ -142,7 +142,7 @@ const COPY:Record<UiLang,HomeCopy>={
     methodTitle:"Полезные цифры с понятной методикой",
     methods:[
       {title:"Прозрачные расчёты",description:"Количество, проценты и частота на 1 000 слов видны в результате — их можно проверить вручную."},
-      {title:"Приватность по умолчанию",description:"Обычный анализ вставленного текста выполняется в браузере. Анализ по URL использует API сайта без хранения входных данных. TextContract отправляет исходник и задание в Nebius."},
+      {title:"Приватность по умолчанию",description:"Обычный анализ вставленного текста выполняется в браузере. Анализ по URL использует API сайта без хранения входных данных."},
       {title:"Создано для сравнения",description:"Сопоставляйте черновики, страницы и версии разной длины с одинаковыми настройками."},
       {title:"Без выдуманного SEO-балла",description:"Инструменты показывают повторы и закономерности, не выдавая один процент за оценку качества текста."},
     ],
@@ -202,7 +202,7 @@ const COPY:Record<UiLang,HomeCopy>={
     methodTitle:"Корисні числа з прозорою методикою",
     methods:[
       {title:"Прозорі розрахунки",description:"Кількість, відсотки й частота на 1 000 слів залишаються видимими — їх можна перевірити вручну."},
-      {title:"Приватність за замовчуванням",description:"Звичайний аналіз вставленого тексту виконується у браузері. Аналіз за URL використовує API сайту без збереження вхідних даних. TextContract надсилає вихідний текст і завдання до Nebius."},
+      {title:"Приватність за замовчуванням",description:"Звичайний аналіз вставленого тексту виконується у браузері. Аналіз за URL використовує API сайту без збереження вхідних даних."},
       {title:"Створено для порівняння",description:"Зіставляйте чернетки, сторінки й версії різної довжини з однаковими налаштуваннями."},
       {title:"Без вигаданого SEO-бала",description:"Інструменти показують повтори й закономірності, не видаючи один відсоток за оцінку якості тексту."},
     ],
@@ -262,7 +262,7 @@ const COPY:Record<UiLang,HomeCopy>={
     methodTitle:"Cifras útiles con una metodología visible",
     methods:[
       {title:"Cálculos transparentes",description:"Los recuentos, porcentajes y tasas por 1.000 permanecen visibles para que puedas verificar cada resultado."},
-      {title:"Privacidad por diseño",description:"El análisis habitual del texto pegado se realiza en el navegador. El análisis por URL utiliza la API del sitio sin guardar los datos de entrada. TextContract envía el texto original y las instrucciones a Nebius."},
+      {title:"Privacidad por diseño",description:"El análisis habitual del texto pegado se realiza en el navegador. El análisis por URL utiliza la API del sitio sin guardar los datos de entrada."},
       {title:"Creado para comparar",description:"Normaliza textos de distinta longitud y compara borradores, páginas o versiones con los mismos ajustes."},
       {title:"Sin puntuaciones inventadas",description:"Las herramientas muestran patrones y repeticiones sin presentar un único porcentaje como medida de calidad."},
     ],

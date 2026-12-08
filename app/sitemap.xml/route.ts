@@ -67,12 +67,8 @@ const rewriteReviewEntry=`  <url>
     <loc>${absolute("/tools/rewrite-review")}</loc>
     ${lastmod("/tools/rewrite-review")}
   </url>`;
-const textContractEntry=`  <url>
-    <loc>${absolute("/tools/text-contract")}</loc>
-    ${lastmod("/tools/text-contract")}
-  </url>`;
 const identityEntries=["/about","/contact"].map(path=>`  <url><loc>${absolute(path)}</loc>${lastmod(path)}</url>`);
-const entries=[...identityEntries,...PATHS.flatMap(path=>LANGUAGES.map(locale=>entry(path,locale))),textContractEntry,evidenceWorkspaceEntry,rewriteReviewEntry,privacyEntry].join("\n");
+const entries=[...identityEntries,...PATHS.flatMap(path=>LANGUAGES.map(locale=>entry(path,locale))),evidenceWorkspaceEntry,rewriteReviewEntry,privacyEntry].join("\n");
 const xml=`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${entries}

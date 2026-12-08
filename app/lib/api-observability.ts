@@ -9,9 +9,6 @@ export type ApiOperation=
   |"ngram-analyzer"
   |"similarity"
   |"source-preview"
-  |"text-contract-compile"
-  |"text-contract-evaluate"
-  |"text-contract-generate"
   |"tf-idf"
   |"word-frequency";
 

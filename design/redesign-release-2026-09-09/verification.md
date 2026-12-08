@@ -53,7 +53,7 @@ CI now runs `npm audit` over the complete tree and retains the separate packed-C
 
 ## Original workspace preservation
 
-The original local main now matches final production. All pending TextContract edits and untracked files were retained; those changes were not deployed. Three original overlapping files were explicitly merged, and their package/lock dictionaries and all pending semantic changes were verified.67 non-overlapping files matched their original hashes. The subsequent security lock merge was conflict-free and retained all45 pending TextContract lock changes and all33 incoming security changes.
+The original local main now matches final production. Pending feature edits and untracked files were preserved outside the deployment. Three original overlapping files were explicitly merged, and their package/lock dictionaries and all pending semantic changes were verified. All 67 non-overlapping files matched their original hashes. The subsequent security lock merge was conflict-free and retained all 45 pending lock changes and all 33 incoming security changes.
 
 Retained recovery stashes:
 - `fab33d019b93ba6bd2de191506263f34f57da163` — tracked changes before redesign synchronization.

@@ -32,5 +32,5 @@ export const homeMarkdown=`# Text Analysis Tools
 - [Privacy and data handling](https://textanalysis.tools/privacy)
 - [GitHub](https://github.com/Tovt46/textanalysis.tools)
 
-Text-only web analysis runs in the browser. Public API and hosted MCP submissions are processed on the server without document storage. URL inputs require network requests. TextContract sends content to its model provider; see the privacy page. Analysis results are measurements, not fact verification or ranking predictions.
+Text-only web analysis runs in the browser. Public API and hosted MCP submissions are processed on the server without document storage. URL inputs require network requests. Analysis results are measurements, not fact verification or ranking predictions.
 `;
