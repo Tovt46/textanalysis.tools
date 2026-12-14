@@ -112,6 +112,28 @@ test("check clamps identical-document cosine similarity at one",async(t)=>{
   assert.equal(result.rules[0].passed,true);
 });
 
+test("check accepts exact term and phrase density limits and rejects smaller limits",async(t)=>{
+  const directory=await mkdtemp(join(tmpdir(),"textanalysis-check-density-"));
+  t.after(()=>rm(directory,{recursive:true,force:true}));
+  // Both "booking" and "booking page" occur 7 times in 25 words.
+  const input="booking page ".repeat(7)+"one two three four five six seven eight nine ten eleven";
+  for(const limit of [28,27.999999,28.000001]){
+    await writeFile(join(directory,"textanalysis.config.json"),JSON.stringify({
+      schemaVersion:1,
+      maxTermDensity:limit,
+      maxPhraseDensity:limit,
+    }),"utf8");
+    const response=await runCli(["check","-","--format","json"],{cwd:directory,input});
+    const passed=limit>=28;
+    assert.equal(response.code,passed?0:1,response.stderr||response.stdout);
+    const result=JSON.parse(response.stdout);
+    assert.deepEqual(result.rules.map(rule=>[rule.rule,rule.measured,rule.passed]),[
+      ["maxTermDensity",28,passed],
+      ["maxPhraseDensity",28,passed],
+    ]);
+  }
+});
+
 test("check rejects unversioned configuration",async(t)=>{
   const directory=await mkdtemp(join(tmpdir(),"textanalysis-check-config-"));
   t.after(()=>rm(directory,{recursive:true,force:true}));

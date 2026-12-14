@@ -130,6 +130,21 @@ function rule(rule:string,passed:boolean,measured:number,expected:number,message
   return {rule,passed,measured,expected,message};
 }
 
+function densityRule(
+  name:"maxTermDensity"|"maxPhraseDensity",
+  highest:{term:string;count:number}|undefined,
+  wordCount:number,
+  maximum:number,
+){
+  // Scale the integer count first so 7 of 25 words meets a 28% limit exactly.
+  const measured=highest&&wordCount?highest.count*100/wordCount:0;
+  const label=name==="maxTermDensity"?"term":"repeated phrase";
+  return rule(
+    name,measured<=maximum,measured,maximum,
+    `Highest ${label} density is ${percent(measured)} for "${highest?.term??"(none)"}"; maximum is ${percent(maximum)}.`,
+  );
+}
+
 function escapeWorkflowMessage(value:string){
   return value.replaceAll("%","%25").replaceAll("\r","%0D").replaceAll("\n","%0A");
 }
@@ -244,27 +259,13 @@ export async function runCheck(parsed:ParsedCliArgs,stdin:StdinReader){
     ));
   }
   if(config.maxTermDensity!==undefined){
-    const highest=density.unigrams[0]??{term:"(none)",percentage:0};
-    rules.push(rule(
-      "maxTermDensity",
-      highest.percentage<=config.maxTermDensity,
-      highest.percentage,
-      config.maxTermDensity,
-      `Highest term density is ${percent(highest.percentage)} for "${highest.term}"; maximum is ${percent(config.maxTermDensity)}.`,
-    ));
+    rules.push(densityRule("maxTermDensity",density.unigrams[0],density.wordCount,config.maxTermDensity));
   }
   if(config.maxPhraseDensity!==undefined){
     const highest=[...density.bigrams,...density.trigrams]
       .filter(item=>item.count>=2)
-      .sort((left,right)=>right.percentage-left.percentage||left.term.localeCompare(right.term))[0]
-      ??{term:"(none)",percentage:0};
-    rules.push(rule(
-      "maxPhraseDensity",
-      highest.percentage<=config.maxPhraseDensity,
-      highest.percentage,
-      config.maxPhraseDensity,
-      `Highest repeated phrase density is ${percent(highest.percentage)} for "${highest.term}"; maximum is ${percent(config.maxPhraseDensity)}.`,
-    ));
+      .sort((left,right)=>right.count-left.count||left.term.localeCompare(right.term))[0];
+    rules.push(densityRule("maxPhraseDensity",highest,density.wordCount,config.maxPhraseDensity));
   }
 
   const baselineArgument=stringOption(parsed,"baseline")??config.baseline;
