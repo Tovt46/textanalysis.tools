@@ -1,13 +1,13 @@
 {
   "version": 1,
   "host": "textanalysis.tools",
-  "revision": "12fb3270057d737ef917834c56027e510df0d1ba",
-  "generatedAt": "2026-11-23T15:31:40.587Z",
+  "revision": "f6bb330d3705210a4560afdc0ffc449a45ce5cf8",
+  "generatedAt": "2026-12-15T13:40:22.791Z",
   "pages": {
     "https://textanalysis.tools/": {
-      "lastmod": "2026-11-23",
-      "fingerprint": "cdda914fc0158f3a1e4d314bcfd5cac679e6c99c1c76df7735038070b663ea9b",
-      "submittedAt": "2026-11-23T15:31:41.808Z",
+      "lastmod": "2026-12-08",
+      "fingerprint": "c562244849f30df732f1e4d35d55785ab219169a1146a80d8d016cab4b35a930",
+      "submittedAt": "2026-12-15T13:40:23.438Z",
       "submissionStatus": 200
     },
     "https://textanalysis.tools/about": {
@@ -49,9 +49,9 @@
       "fingerprint": "db3cdccd042b9c04ecc2295fe2c64409d7b500f2d6546c98bc62c9f5be62b02a"
     },
     "https://textanalysis.tools/es": {
-      "lastmod": "2026-11-23",
-      "fingerprint": "e6d0a1a302ee8aa00e52d1dac097a2ab5ed0767dc07ec4d95500e1e134655123",
-      "submittedAt": "2026-11-23T15:31:41.808Z",
+      "lastmod": "2026-12-08",
+      "fingerprint": "808441fdfbd5545d6baa2823bdc3fdd6ac9ba4ec411e7bfe18b3cdeebafdae3d",
+      "submittedAt": "2026-12-15T13:40:23.438Z",
       "submissionStatus": 200
     },
     "https://textanalysis.tools/es/agents": {
@@ -169,13 +169,15 @@
       "fingerprint": "2d2d57d13ddeef0156cf0ddb4ecf0fe7d7a86b888b9156ff685753fef474b027"
     },
     "https://textanalysis.tools/privacy": {
-      "lastmod": "2026-11-01",
-      "fingerprint": "7ccef76954426af198a99bd41d914e75512789075643817130d112ec13335dba"
+      "lastmod": "2026-12-08",
+      "fingerprint": "e9b641649bdd2004abea2b15d62cc1a938a7432e0772b4489a6ebbf6b835e98f",
+      "submittedAt": "2026-12-15T13:40:23.438Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/ru": {
-      "lastmod": "2026-11-23",
-      "fingerprint": "f21cc1bddefe07387cca8ebcea78d244bbbd7d3e4a7b068d3b1b19453ea86bc9",
-      "submittedAt": "2026-11-23T15:31:41.808Z",
+      "lastmod": "2026-12-08",
+      "fingerprint": "4122e2f1f3c377b6522ae365ec60727a4db9e14635dc523695581678f32a73d9",
+      "submittedAt": "2026-12-15T13:40:23.438Z",
       "submissionStatus": 200
     },
     "https://textanalysis.tools/ru/agents": {
@@ -285,8 +287,10 @@
       "fingerprint": "ab5a085bf121c2aaa51df80f80b8caa33f116acafcf743c55cef22ad844941e5"
     },
     "https://textanalysis.tools/tools": {
-      "lastmod": "2026-10-24",
-      "fingerprint": "c48afb510067874e604ac033b78de69fc8612e783fb8ad3f415ef3b497be18ea"
+      "lastmod": "2026-12-08",
+      "fingerprint": "87af2e027a7e7ec7af36d11826b063e1114f6936a0f3bb2f583fe7a697147cf8",
+      "submittedAt": "2026-12-15T13:40:23.438Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/tools/bag-of-words-analyzer": {
       "lastmod": "2026-11-23",
@@ -330,12 +334,6 @@
       "submittedAt": "2026-11-23T15:31:41.808Z",
       "submissionStatus": 200
     },
-    "https://textanalysis.tools/tools/text-contract": {
-      "lastmod": "2026-11-23",
-      "fingerprint": "ab5be6b8b8f3ce88df0753f918d69cd40e52072a4d0f5a30cf1ce4c62865b484",
-      "submittedAt": "2026-11-23T15:31:41.808Z",
-      "submissionStatus": 200
-    },
     "https://textanalysis.tools/tools/text-similarity-calculator": {
       "lastmod": "2026-11-23",
       "fingerprint": "5ed7a744db1b6dc1949d03a4ae65d2a201eb54eb989184b3fcfb3a6eee12e6c2",
@@ -355,9 +353,9 @@
       "submissionStatus": 200
     },
     "https://textanalysis.tools/uk": {
-      "lastmod": "2026-11-23",
-      "fingerprint": "3823173622e78f2a66bda0ad1c3679584473fb0d078f766828f26f63247432cf",
-      "submittedAt": "2026-11-23T15:31:41.808Z",
+      "lastmod": "2026-12-08",
+      "fingerprint": "571554d490d37b5a0ab3bb79ddd1c356cdb89e2206d039ba0678cd13bf871147",
+      "submittedAt": "2026-12-15T13:40:23.438Z",
       "submissionStatus": 200
     },
     "https://textanalysis.tools/uk/agents": {
