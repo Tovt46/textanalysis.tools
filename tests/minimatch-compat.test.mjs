@@ -17,7 +17,10 @@ test("lint consumers use patched matching with their expected CommonJS or named 
   }
   const parserRequire=createRequire(require.resolve("@typescript-eslint/typescript-estree"));
   const parserManifest=JSON.parse(await readFile(parserRequire.resolve("minimatch/package.json"),"utf8"));
-  assert.equal(parserManifest.version,"11.0.3");
+  const compatRequire=createRequire(require.resolve("minimatch"));
+  const engineManifest=compatRequire("minimatch-engine/package.json");
+  assert.equal(parserManifest.version,"11.0.13");
+  assert.equal(engineManifest.version,parserManifest.version);
   assert.equal(typeof parserRequire("minimatch").Minimatch,"function");
   assert.equal(typeof minimatch,"function");
   assert.equal(minimatch.Minimatch,Minimatch);

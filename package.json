@@ -56,15 +56,15 @@
     "eslint": "9.39.4",
     "eslint-config-next": "16.4.6",
     "fast-glob": "file:packages/next-lint-glob",
-    "postcss": "8.5.26",
+    "postcss": "8.5.32",
     "tailwindcss": "4.2.1",
     "typescript": "5.9.3",
-    "vite": "8.3.5",
+    "vite": "8.3.8",
     "minimatch": "file:packages/minimatch-compat"
   },
   "overrides": {
     "esbuild": "0.28.1",
-    "postcss": "8.5.26",
+    "postcss": "8.5.32",
     "sharp": "0.35.5",
     "@next/eslint-plugin-next": {
       "fast-glob": "$fast-glob"
@@ -88,7 +88,7 @@
       "minimatch": "$minimatch"
     },
     "@typescript-eslint/typescript-estree": {
-      "minimatch": "11.0.3"
+      "minimatch": "11.0.13"
     }
   },
   "type": "module"
