@@ -312,8 +312,8 @@ export default function TextSimilarityCalculatorTool({uiLang="en"}:{uiLang?:UiLa
         <div className="frequency-table-meta"><span>{formatNumber(filteredRows.length,uiLang)} {copy.matching}</span>{filteredRows.length>DISPLAY_LIMIT&&<span>{copy.showing}</span>}</div>
         <div className="table-scroll">
           <table className="frequency-table">
-            <thead><tr><th>#</th><th>{copy.term}</th><th>{methodLabel==="TF-IDF"?"A TF-IDF":copy.weightA}</th><th>{methodLabel==="TF-IDF"?"B TF-IDF":copy.weightB}</th><th>{copy.contribution}</th><th>{copy.absolute}</th></tr></thead>
-            <tbody>{shownRows.map((row,index)=><tr key={row.term}><td>{index+1}</td><td><b>{row.term}</b></td><td>{row.weightA.toFixed(6)}</td><td>{row.weightB.toFixed(6)}</td><td>{row.contribution.toFixed(6)}</td><td>{contributionShare(Math.abs(row.contribution))}</td></tr>)}</tbody>
+            <thead><tr><th>#</th><th>{copy.term}</th><th>{copy.contribution}</th><th>{methodLabel==="TF-IDF"?"A TF-IDF":copy.weightA}</th><th>{methodLabel==="TF-IDF"?"B TF-IDF":copy.weightB}</th><th>{copy.absolute}</th></tr></thead>
+            <tbody>{shownRows.map((row,index)=><tr key={row.term}><td>{index+1}</td><td><b>{row.term}</b></td><td>{row.contribution.toFixed(6)}</td><td>{row.weightA.toFixed(6)}</td><td>{row.weightB.toFixed(6)}</td><td>{contributionShare(Math.abs(row.contribution))}</td></tr>)}</tbody>
           </table>
         </div>
         {!filteredRows.length&&<p className="empty-filter">{copy.noMatch}</p>}
