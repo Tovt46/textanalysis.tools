@@ -40,7 +40,7 @@ export function SiteBrand({locale}:{locale:UiLang}){
   return <a className="brand" href={ROOT_LANGUAGE_PATHS[locale]} aria-label={`textanalysis.tools — ${LABELS[locale].home}`}><BrandSymbol/><span className="brand-wordmark">textanalysis<span className="brand-dot">.</span>tools</span></a>;
 }
 
-export function SiteHeader({locale,active,languagePaths=ROOT_LANGUAGE_PATHS}:{locale:UiLang;active:ActiveNav;languagePaths?:LanguagePaths}){
+export function SiteHeader({locale,active,languagePaths=ROOT_LANGUAGE_PATHS}:{locale:UiLang;active?:ActiveNav;languagePaths?:LanguagePaths}){
   const labels=LABELS[locale];
   return <header className="topbar site-header">
     <SiteBrand locale={locale}/>
