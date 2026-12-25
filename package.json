@@ -32,11 +32,9 @@
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
     "prepack": "npm run cli:build",
     "smoke:hostinger": "SMOKE_BASE_URL=http://127.0.0.1:3000 node scripts/smoke-production.mjs",
-    "smoke:production": "node scripts/smoke-production.mjs",
-    "db:generate": "drizzle-kit generate"
+    "smoke:production": "node scripts/smoke-production.mjs"
   },
   "dependencies": {
-    "drizzle-orm": "0.45.2",
     "next": "16.5.3",
     "parse5": "^8.0.1",
     "react": "19.2.8",
@@ -50,8 +48,6 @@
     "@types/node": "22.19.19",
     "@types/react": "19.2.18",
     "@types/react-dom": "19.2.4",
-    "@vitejs/plugin-react": "6.0.2",
-    "drizzle-kit": "0.31.10",
     "esbuild": "0.28.1",
     "eslint": "9.39.4",
     "eslint-config-next": "16.5.3",
@@ -59,7 +55,6 @@
     "postcss": "8.5.32",
     "tailwindcss": "4.2.1",
     "typescript": "5.9.3",
-    "vite": "8.3.8",
     "minimatch": "file:packages/minimatch-compat"
   },
   "overrides": {
