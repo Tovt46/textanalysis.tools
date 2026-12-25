@@ -1,468 +1,566 @@
 {
   "version": 1,
   "host": "textanalysis.tools",
-  "revision": "f6bb330d3705210a4560afdc0ffc449a45ce5cf8",
-  "generatedAt": "2026-12-15T13:40:22.791Z",
+  "revision": "bcb179a9502d014af39c043be1a529b0b521c1a9",
+  "generatedAt": "2026-12-25T09:22:35.703Z",
   "pages": {
     "https://textanalysis.tools/": {
       "lastmod": "2026-12-08",
-      "fingerprint": "c562244849f30df732f1e4d35d55785ab219169a1146a80d8d016cab4b35a930",
-      "submittedAt": "2026-12-15T13:40:23.438Z",
+      "fingerprint": "fdd191430478cafcb39977a9b04a8a04b2f0fd045e1a57969dc8510f031ec74c",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
       "submissionStatus": 200
     },
     "https://textanalysis.tools/about": {
       "lastmod": "2026-11-01",
-      "fingerprint": "ece0d193a2c4df4fd48f42c51102886c5a701a6668f39a3b81f37453cc770653"
+      "fingerprint": "f3e715b59bcc475b3e5cedb7e453c63c7c40781a5510797a2316b1d19f9f9c09",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/agents": {
       "lastmod": "2026-11-02",
-      "fingerprint": "cc62eb36c9f939f755e57b9a09cfaca2a8d0e06d432ed7f9678dc06c344b4290",
-      "submittedAt": "2026-11-02T11:17:04.183Z",
-      "submissionStatus": 202
+      "fingerprint": "c93b2a318573b7087b21f282d11d3e851f8d5a8f235d82b894307483702f04b7",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/api-docs": {
       "lastmod": "2026-09-14",
-      "fingerprint": "78e0cdbe2899a2931a78e1cc607c35658a82242d3259b52ba8d0d61090bfc91e"
+      "fingerprint": "9b1482f417fb95e999d4d6961e40ff544b111e0d4755aa36d95834a8f1ce1ad1",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/bag-of-words-model": {
       "lastmod": "2026-09-14",
-      "fingerprint": "68b93ab2d8a0b69fd4efe6b8fd968292d3e197f8e9c6c449699b337529de2d83"
+      "fingerprint": "941791743ed8f0dbac93b96963a744101515366a64fe9543748d985db40624b2",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/bag-of-words-vs-word2vec": {
-      "lastmod": "2026-09-14",
-      "fingerprint": "cbf5dc5088040f65ab41107fa2431961f1a1945bea4bcef0864d3f5aa46e0996"
+      "lastmod": "2026-12-25",
+      "fingerprint": "809e0133810f97882c4bfc112ab1fba854516fdd567b790ec49df7fa32e26a0d",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/cli": {
       "lastmod": "2026-09-14",
-      "fingerprint": "9a76269860657fd4681a9a6b50c15d5a293ac9a909a17896cbe0c971737c5240"
+      "fingerprint": "6dd066aba7505348a670e6cce9aff6297c20d7adb74d536cf45f52fd3833739f",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/compare-texts-by-word-frequency": {
       "lastmod": "2026-10-12",
-      "fingerprint": "523a79ac8626222e84de2c4456b61585c5b8a2563d66f60d9794b416baf645aa"
+      "fingerprint": "89d63ad39c09dee321b3aca0a7057704c9b96f3ae69298215e7d48154b2211f4",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/contact": {
       "lastmod": "2026-11-01",
-      "fingerprint": "d4c03ea3fe96b829c4f214b5bffff52cc490f0f85e5692717e232a6f30a418e3"
+      "fingerprint": "44b3025d556e05b18e938745a5e2f8c5eb56f56c85e29b6e2b69ce19cab72f87",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/cosine-similarity-for-text": {
       "lastmod": "2026-09-14",
-      "fingerprint": "db3cdccd042b9c04ecc2295fe2c64409d7b500f2d6546c98bc62c9f5be62b02a"
+      "fingerprint": "4cbf0eee8a2d5252e58539293cda2350a9b4eeddcbb215e225dd7428087a7462",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/es": {
       "lastmod": "2026-12-08",
-      "fingerprint": "808441fdfbd5545d6baa2823bdc3fdd6ac9ba4ec411e7bfe18b3cdeebafdae3d",
-      "submittedAt": "2026-12-15T13:40:23.438Z",
+      "fingerprint": "da1c33d5acb2b1da3af6dc79bd7721bfb6d1037e634b6af15b42550289a50e15",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
       "submissionStatus": 200
     },
     "https://textanalysis.tools/es/agents": {
       "lastmod": "2026-11-02",
-      "fingerprint": "ef7bf0238a7d92fcfe024e6c544d9a8f5a41cf48101d041c088c9f88ec024ea2",
-      "submittedAt": "2026-11-02T11:17:04.183Z",
-      "submissionStatus": 202
+      "fingerprint": "04100f7d26b393cb4db23f4c8fee3c4694f231e38e5b4077dbcca7e90307f5f3",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/es/api-docs": {
       "lastmod": "2026-09-14",
-      "fingerprint": "23ece90cf95e64aef6bf49d6f01b468a28ece2e55a4dd118870a724a25455feb"
+      "fingerprint": "75057cc70308f237bc036e014aa7cfc92aa8713cdceda1179a53eefc60a986c9",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/es/bag-of-words-model": {
       "lastmod": "2026-09-14",
-      "fingerprint": "339935318fd684abfb385062cb78654b6b58905e515e75c13135e532f8b4bfc9"
+      "fingerprint": "ba4bacd78c9c94bf96a7ffd66505be2c0e7557116bafa8c636418935157483f6",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/es/bag-of-words-vs-word2vec": {
       "lastmod": "2026-09-14",
-      "fingerprint": "ee921b280a8178653d579b5e9d2c7ece02b3a5b6e9095234a8b27720fbef2dd3"
+      "fingerprint": "9c74fe3fb37e56c72fe3e3aee16de2cd21689e2a65f67ce6351fc68b83edc9fb",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/es/cli": {
       "lastmod": "2026-09-14",
-      "fingerprint": "6786391e0c11af89b1a21ceb28a60b32facd17b4a96d5125d068fb2174670aff"
+      "fingerprint": "3629529ae0fb07d857bdd57dcae3fa37d6894b9b2b829c27b8dc55d499026b74",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/es/compare-texts-by-word-frequency": {
       "lastmod": "2026-09-14",
-      "fingerprint": "ae476e843bdee7f0f266503422724b229243ed77404064f018ccc5ec81fdc109"
+      "fingerprint": "1d3550c369326de39b37cf27b1f8c2081a26f272d35e0ef9b0d540927c8d42fb",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/es/cosine-similarity-for-text": {
       "lastmod": "2026-09-14",
-      "fingerprint": "65fba509f28aca89b93bc5731af25f5ed4ca4328e517036ee2646315fb401cb4"
+      "fingerprint": "dec9e5453af3bfb86544d0e67dfa5809863c8b3f9bb5eab94b6bfe18f8daa0f8",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/es/guides": {
       "lastmod": "2026-09-14",
-      "fingerprint": "07119823bcfc9d5ae771fd545a428f5f16aabf66fc62c3bbb94e26946f41b927"
+      "fingerprint": "05f44144d6837a74930d9b7283d1060854a8765eb7d1a48b0f065098178a5d6d",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/es/how-to-calculate-word-frequency": {
       "lastmod": "2026-09-14",
-      "fingerprint": "034e8072ce668d1d6dc1d3257438022b0a8dfcb312a25362ad4156e116fa7dad"
+      "fingerprint": "515e301782be300c5d1b8a755a0d3f9d4a7092ac64fa8af4fed80faa9d9f14f2",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/es/keyword-density-formula": {
       "lastmod": "2026-09-14",
-      "fingerprint": "63943c481ce66fd1308b530b4d7e9d63f1d91272d626023c92fa014719f00e7a"
+      "fingerprint": "c5e727e31a457c3abc7fc5fdde5d6f1b794c1e9d818caf7c32f81ce312047f22",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/es/tf-idf-formula": {
       "lastmod": "2026-09-14",
-      "fingerprint": "5b6502f0da61f90e5d5bdb1dde2d7a4f3d2a2cb484fdfc3d78a7121645c9e243"
+      "fingerprint": "730773654487cc1e80743415a7da5736ad029d8e276a2b51f87527eeb21bfccd",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/es/tools": {
       "lastmod": "2026-09-14",
-      "fingerprint": "76d8eeb8d6614c8d21100b3ecdf2da3595108bb43f79f3b3f13884e0e4d9e700"
+      "fingerprint": "4c3127c1e5ef99a352b3970cf2c1ce95c2740173b6df02128d10ca0a1d136063",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/es/tools/bag-of-words-analyzer": {
-      "lastmod": "2026-11-23",
-      "fingerprint": "d1cff34ee9d496764f3ab6525073b3ef34c75f3792851e54a478de39ffbaa67b",
-      "submittedAt": "2026-11-23T15:31:41.808Z",
+      "lastmod": "2026-12-25",
+      "fingerprint": "14f915e895f1b1f6ffd7cc58da5758e34f34b5456afd206ed3b255acddac98c8",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
       "submissionStatus": 200
     },
     "https://textanalysis.tools/es/tools/bag-of-words-generator": {
-      "lastmod": "2026-11-23",
-      "fingerprint": "930a0f3e73db1a3dd22a2a75d89f29399a88fd0dc75e94c2c8e6a55f9eb693f8",
-      "submittedAt": "2026-11-23T15:31:41.808Z",
+      "lastmod": "2026-12-25",
+      "fingerprint": "ceb8ad3ed5e7721c5a4ff1f87787a8e99b27b3aabdd5167c1b45cf9e06ebeeb9",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
       "submissionStatus": 200
     },
     "https://textanalysis.tools/es/tools/keyword-density-checker": {
-      "lastmod": "2026-11-23",
-      "fingerprint": "8fe5d72737131568c7475ed90f118a4d9c4d8ff55d6294cbaa36edd3b4e31a06",
-      "submittedAt": "2026-11-23T15:31:41.808Z",
+      "lastmod": "2026-12-25",
+      "fingerprint": "5faf748c1588b4be6282f006c3d2ce72d59056a76ec93b1d21358023092723ad",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
       "submissionStatus": 200
     },
     "https://textanalysis.tools/es/tools/ngram-analyzer": {
-      "lastmod": "2026-11-23",
-      "fingerprint": "7255780d7d365dd154e2b6dd4620047f583600470b7ef684f3232808025d781a",
-      "submittedAt": "2026-11-23T15:31:41.808Z",
+      "lastmod": "2026-12-25",
+      "fingerprint": "9246d59b0bc892d7a4a90691c6b17024e9380d5e8119bbfc7ea01221a630fbb1",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
       "submissionStatus": 200
     },
     "https://textanalysis.tools/es/tools/text-analysis-comparison": {
-      "lastmod": "2026-11-23",
-      "fingerprint": "d5901d3e9f2a5925a0420a3ca4d2fe70986fe70eeeac6677d4971fc4ea60c33c",
-      "submittedAt": "2026-11-23T15:31:41.808Z",
+      "lastmod": "2026-12-25",
+      "fingerprint": "97cd009ce32b726c2e6b1ca8485cc410ce1965ab619b948d455d1d21fb5b8c1f",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
       "submissionStatus": 200
     },
     "https://textanalysis.tools/es/tools/text-similarity-calculator": {
-      "lastmod": "2026-11-23",
-      "fingerprint": "5301e363b5228af5a23108e0d3c7d528493f05838f0041a1cb54d27a35518ea7",
-      "submittedAt": "2026-11-23T15:31:41.808Z",
+      "lastmod": "2026-12-25",
+      "fingerprint": "b1d105da17d3ce5501c1449a39426cc2355881f37a9dff25b264fe810aff02ff",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
       "submissionStatus": 200
     },
     "https://textanalysis.tools/es/tools/tf-idf-calculator": {
-      "lastmod": "2026-11-23",
-      "fingerprint": "c43a6bc4bb439d2c05c290855f7051fcd7823c74ca02b1ba217d6ad776749424",
-      "submittedAt": "2026-11-23T15:31:41.808Z",
+      "lastmod": "2026-12-25",
+      "fingerprint": "e94ce71f4c3cc7d621173f5d0c877e8b76da6ce795457c55a438b9bbbc840b17",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
       "submissionStatus": 200
     },
     "https://textanalysis.tools/es/tools/word-frequency-counter": {
-      "lastmod": "2026-11-23",
-      "fingerprint": "ac2501522e7d59d0812e7593ded5ebadfbdac1c494ef6db89a6303f1f6cc4212",
-      "submittedAt": "2026-11-23T15:31:41.808Z",
+      "lastmod": "2026-12-25",
+      "fingerprint": "aa14ebcf8272c077535537cbdc059873e50af8293478458b6ba930937e10d992",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
       "submissionStatus": 200
     },
     "https://textanalysis.tools/es/what-are-n-grams": {
       "lastmod": "2026-09-14",
-      "fingerprint": "fbf72947108438de72d9e24b466520199b615d910208968d3265b052fdeb0917"
+      "fingerprint": "1f872eb84d134e0945413575875e00ab8511f2ec6e305ef68cbc82b3293da7b1",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/guides": {
       "lastmod": "2026-09-14",
-      "fingerprint": "8c66a62bc72ebec89d9c47cbcfc7a2d5f405dc09c5e3ea50b9b669891a8c73a4"
+      "fingerprint": "3467a8b158ddb084d8b5e9a2fe21769639767fae183f0f1fa007e74b3cd8c3a4",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/how-to-calculate-word-frequency": {
       "lastmod": "2026-09-14",
-      "fingerprint": "3697758f2980807d03e8fa19fd35cbe5cf0108baaea097e19c812c57742e945e"
+      "fingerprint": "17ea6c4363662b4a274419720bcefa0aea54c71881acc434e37f76957212b8e4",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/keyword-density-formula": {
       "lastmod": "2026-09-14",
-      "fingerprint": "2d2d57d13ddeef0156cf0ddb4ecf0fe7d7a86b888b9156ff685753fef474b027"
+      "fingerprint": "07aefd2e57718f253567fdd3bbb07dc1775c5058721081a0f263298f158f005a",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/privacy": {
       "lastmod": "2026-12-08",
-      "fingerprint": "e9b641649bdd2004abea2b15d62cc1a938a7432e0772b4489a6ebbf6b835e98f",
-      "submittedAt": "2026-12-15T13:40:23.438Z",
+      "fingerprint": "d584ab36185bc109d8ede1778078b81e2e43d2bfc147f8920a9068e98aab5d73",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
       "submissionStatus": 200
     },
     "https://textanalysis.tools/ru": {
       "lastmod": "2026-12-08",
-      "fingerprint": "4122e2f1f3c377b6522ae365ec60727a4db9e14635dc523695581678f32a73d9",
-      "submittedAt": "2026-12-15T13:40:23.438Z",
+      "fingerprint": "4d4309e9ff13fb421826665160d7a26608f9cb69fb5899d7c87f8cb2799671d8",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
       "submissionStatus": 200
     },
     "https://textanalysis.tools/ru/agents": {
       "lastmod": "2026-11-02",
-      "fingerprint": "dac37805740e148374aa0a3ec9aaaeb1ac6dc480aaf39382358761e3ceefc08f",
-      "submittedAt": "2026-11-02T11:17:04.183Z",
-      "submissionStatus": 202
+      "fingerprint": "fb32b8ae721ccddb00661422cae817fc79b43d0878fb5bbd1c0d3ed8d0313920",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/ru/api-docs": {
       "lastmod": "2026-09-14",
-      "fingerprint": "beed462ce38c709a4469412838faee2641d7cfdfda0dabb55e6c3a74f8a44535"
+      "fingerprint": "f6ff840389953e2e6b0e06db323b96cf8393af7f0b7561b8805c5cca56139b1f",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/ru/bag-of-words-model": {
-      "lastmod": "2026-09-14",
-      "fingerprint": "65f23e954bfb8ff00d5fe79f5e761583e58553307feb448f5ee17c4aa3056a7e"
+      "lastmod": "2026-12-25",
+      "fingerprint": "0d0885bb826879506bf22a13b6006795b325a9b22bbbad07c4ef241d98a36d49",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/ru/bag-of-words-vs-word2vec": {
       "lastmod": "2026-09-14",
-      "fingerprint": "644990588dc51f64f3bc9bda94627c020e9c3c4346d4fdf5961cd1170c200afa"
+      "fingerprint": "7d8f52a910eb407f620c5138dfa2fd822022507ba09f4977fb97bbd30c349616",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/ru/cli": {
       "lastmod": "2026-09-14",
-      "fingerprint": "7b1ee99e23ad730eed5ea127a9272e885424049736d7a0e00b8300b08f9502ae"
+      "fingerprint": "0ca1b3cf43e2fdcfe91566c7b7055767c5fb41a9e6f6de7806a684c532daef99",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/ru/compare-texts-by-word-frequency": {
       "lastmod": "2026-09-14",
-      "fingerprint": "9aa86c03a0ad451412fae125102f94b1eb10aa4d0ef8b6a2ce91e345b2151f7d"
+      "fingerprint": "443d31d70588b2806ca6dd1ec313a2ec26707e16ac7691efcaef6dc215ce1b17",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/ru/cosine-similarity-for-text": {
       "lastmod": "2026-09-14",
-      "fingerprint": "42fa3ab93d59930b1420c5557fe1e04da810cde8928c7bdd18067a170029f52f"
+      "fingerprint": "cc57c16675e98d3d1f58651da42e0d1b8a4fc71ecf432df8ad2e292debc039fb",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/ru/guides": {
       "lastmod": "2026-09-14",
-      "fingerprint": "0a9818087d0b2d0e92fee4b706495616a1c3767fe7a07bdf2a540172f4df10a4"
+      "fingerprint": "751034a686a22edc5936b3fdb89b40c80947c2504ce4096725e23f2d68298c01",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/ru/how-to-calculate-word-frequency": {
       "lastmod": "2026-09-14",
-      "fingerprint": "3212a7786fb2e46bedcaf02f5757d31efafb51534567076b3d09b217bda35202"
+      "fingerprint": "e4348ce86a4f3a5d4e428c20c9acea20a783d2d76fbfdd890b4fba2437ee055f",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/ru/keyword-density-formula": {
       "lastmod": "2026-09-14",
-      "fingerprint": "a5d6b9da67cd2f10248a7e4edaa195622b093b4170bc2ea60828a0093ae0bae3"
+      "fingerprint": "e6479e716f524eb750217a04fccd9b65d97aa40e1dfda71b8a099f7735005c88",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/ru/tf-idf-formula": {
       "lastmod": "2026-09-14",
-      "fingerprint": "13b619149080a5306faadc1461ee507cd27dc65010a428166304ae2eb3fc1723"
+      "fingerprint": "1f4f81a5a2a0a38a49a4ba483d66ce1a2b85204341d3178ed98359c70ef3558e",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/ru/tools": {
       "lastmod": "2026-09-14",
-      "fingerprint": "32fc478396365b292ad5240bd5a324c9c83893ea8c69367d722f1ddd72bd1883"
+      "fingerprint": "952ba30c6b8c039bdcd06eb2db0597348b176fc44f8e50a0b92e3778de9e4556",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/ru/tools/bag-of-words-analyzer": {
-      "lastmod": "2026-11-23",
-      "fingerprint": "7d851d84222242b3bae4991c1fc91c102a9187f431710a0528711424ec4cf032",
-      "submittedAt": "2026-11-23T15:31:41.808Z",
+      "lastmod": "2026-12-25",
+      "fingerprint": "685b7e6aca4533754060669a45d07dfdbddfc5e53e81492849ad4143b36128a2",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
       "submissionStatus": 200
     },
     "https://textanalysis.tools/ru/tools/bag-of-words-generator": {
-      "lastmod": "2026-11-23",
-      "fingerprint": "e025764e7f9e94a8249d8839e53813ba0032809259fba759d48ebcd5a4a4c93c",
-      "submittedAt": "2026-11-23T15:31:41.808Z",
+      "lastmod": "2026-12-25",
+      "fingerprint": "3f202216a53266f3bf3b66690557220fdfa9fc9a6b40b1479a83563f540ff659",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
       "submissionStatus": 200
     },
     "https://textanalysis.tools/ru/tools/keyword-density-checker": {
-      "lastmod": "2026-11-23",
-      "fingerprint": "08dd915fd398cb00795d09e0467aea18d3d2133aee2725ede79e82095cc9348a",
-      "submittedAt": "2026-11-23T15:31:41.808Z",
+      "lastmod": "2026-12-25",
+      "fingerprint": "3c481b76736207639b89f3aa0c31bc64606a220f05c1f1290bfaf0aa6045cebc",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
       "submissionStatus": 200
     },
     "https://textanalysis.tools/ru/tools/ngram-analyzer": {
-      "lastmod": "2026-11-23",
-      "fingerprint": "457399024c2fffda40650459d83f30c3cf13888dcda6f79add850fc23b488180",
-      "submittedAt": "2026-11-23T15:31:41.808Z",
+      "lastmod": "2026-12-25",
+      "fingerprint": "246deb4feccf66a91c3a633c5c3bc747d17e8800b93477a48586c1ff03b14db8",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
       "submissionStatus": 200
     },
     "https://textanalysis.tools/ru/tools/text-analysis-comparison": {
-      "lastmod": "2026-11-23",
-      "fingerprint": "1d3b45ad6f2f0b42831838d62151e211bbf7d59388cc99c0772a637ba0499151",
-      "submittedAt": "2026-11-23T15:31:41.808Z",
+      "lastmod": "2026-12-25",
+      "fingerprint": "0429d1dccc411694492ccacf60427beb4090949ffba56651a2b9211ea06495b2",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
       "submissionStatus": 200
     },
     "https://textanalysis.tools/ru/tools/text-similarity-calculator": {
-      "lastmod": "2026-11-23",
-      "fingerprint": "0592aa48f96fcab4c87877e4a260353db2eaec59fca72cc4acc7a38b4b50d7b1",
-      "submittedAt": "2026-11-23T15:31:41.808Z",
+      "lastmod": "2026-12-25",
+      "fingerprint": "374d1f49eef935305c4b5ed4546e2d6b8efefb4aa4ec8a616ec659053d1a4922",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
       "submissionStatus": 200
     },
     "https://textanalysis.tools/ru/tools/tf-idf-calculator": {
-      "lastmod": "2026-11-23",
-      "fingerprint": "56927d9533c27a3384d72324b1a275a225f5860444a0ba1f4e10ab0a2a5d35b5",
-      "submittedAt": "2026-11-23T15:31:41.808Z",
+      "lastmod": "2026-12-25",
+      "fingerprint": "c2ec56d7e06f912406cfd632b1e5b8998dd820347b058454c8c763b718c79900",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
       "submissionStatus": 200
     },
     "https://textanalysis.tools/ru/tools/word-frequency-counter": {
-      "lastmod": "2026-11-23",
-      "fingerprint": "e05bd5071e4853db47d05a947ee7b7c39d40b73f2e23822fbfeeca411f1a01e1",
-      "submittedAt": "2026-11-23T15:31:41.808Z",
+      "lastmod": "2026-12-25",
+      "fingerprint": "1aa25677e4f7aa46af851c6ac3661ef5019d0effd8caf05eda19abed468a25f1",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
       "submissionStatus": 200
     },
     "https://textanalysis.tools/ru/what-are-n-grams": {
       "lastmod": "2026-09-14",
-      "fingerprint": "445b7c63ab502779e50fed1da32a635fca32242a323a1b3c2d6ab6a91078492b"
+      "fingerprint": "9677062103c4f8909b78c33425ddc1455c531242d7b6a85f5492e168be883f8a",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/tf-idf-formula": {
       "lastmod": "2026-09-14",
-      "fingerprint": "ab5a085bf121c2aaa51df80f80b8caa33f116acafcf743c55cef22ad844941e5"
+      "fingerprint": "b40cba47580f41218b0641cae5794ddc06b72d000cad083f0dc48140ca750103",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/tools": {
       "lastmod": "2026-12-08",
-      "fingerprint": "87af2e027a7e7ec7af36d11826b063e1114f6936a0f3bb2f583fe7a697147cf8",
-      "submittedAt": "2026-12-15T13:40:23.438Z",
+      "fingerprint": "0e67779e382ad87bfcad7c6c326f3203f5a94df4e80003120ddb317d5e683de6",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
       "submissionStatus": 200
     },
     "https://textanalysis.tools/tools/bag-of-words-analyzer": {
-      "lastmod": "2026-11-23",
-      "fingerprint": "d196754fb87b1727b9608c0e89966aba4c4d46afe82040d8fe63fcbde3bd2dd8",
-      "submittedAt": "2026-11-23T15:31:41.808Z",
+      "lastmod": "2026-12-25",
+      "fingerprint": "a84c85fcaa78797b7921ab67fdb2f9ebd68ed373a70dbd5dbb260304273d58f6",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
       "submissionStatus": 200
     },
     "https://textanalysis.tools/tools/bag-of-words-generator": {
-      "lastmod": "2026-11-23",
-      "fingerprint": "7e1696e1a1998e62a10ba520e2c502cd8e15253229002fbb7be022042cdaee1f",
-      "submittedAt": "2026-11-23T15:31:41.808Z",
+      "lastmod": "2026-12-25",
+      "fingerprint": "7012413d4501b5f917ff09784a61f7bb013be5c1530d85d82fd2c28415be2311",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
       "submissionStatus": 200
     },
     "https://textanalysis.tools/tools/evidence-workspace": {
-      "lastmod": "2026-11-23",
-      "fingerprint": "46012862dc72b7b112bf287710b9b56c3be719c2c833a92cfd1806afa0181042",
-      "submittedAt": "2026-11-23T15:31:41.808Z",
+      "lastmod": "2026-12-25",
+      "fingerprint": "ed388d55613e1f6045ea19488d4cbe8f9b9eec8157125313cfa3576a08de15ad",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
       "submissionStatus": 200
     },
     "https://textanalysis.tools/tools/keyword-density-checker": {
-      "lastmod": "2026-11-23",
-      "fingerprint": "c8e375eb77953ae91df9a0f792e30a1d53ecccd0268bbe94b9cce6562a996afd",
-      "submittedAt": "2026-11-23T15:31:41.808Z",
+      "lastmod": "2026-12-25",
+      "fingerprint": "01f5386204ea25b6ad964d087859cfc40a163996bca5647453083aa8e1ea7a1b",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
       "submissionStatus": 200
     },
     "https://textanalysis.tools/tools/ngram-analyzer": {
-      "lastmod": "2026-11-23",
-      "fingerprint": "d21c94115b9b27039e183fef86bacac86e29d51b93cbc8b124d57e09bc6b3f2c",
-      "submittedAt": "2026-11-23T15:31:41.808Z",
+      "lastmod": "2026-12-25",
+      "fingerprint": "e0dece7d0c39823d36b2e939640dbc563d853664feb928846fd2a46438682f4b",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
       "submissionStatus": 200
     },
     "https://textanalysis.tools/tools/rewrite-review": {
-      "lastmod": "2026-11-23",
-      "fingerprint": "18b163469528b5eea3f56bc86d67c68a7cb64be6548e42725ebd7285a3a441c3",
-      "submittedAt": "2026-11-23T15:31:41.808Z",
+      "lastmod": "2026-12-25",
+      "fingerprint": "41477f4c437d7e8661f39d24ec915325683c20797046c7ca7f6d0d35231158e8",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
       "submissionStatus": 200
     },
     "https://textanalysis.tools/tools/text-analysis-comparison": {
-      "lastmod": "2026-11-23",
-      "fingerprint": "9205cd48542d7fa70fd0494ab552b81d52a944b5777e1e53ad97c8bed285d74f",
-      "submittedAt": "2026-11-23T15:31:41.808Z",
+      "lastmod": "2026-12-25",
+      "fingerprint": "c7467aefcf5ec64fa36c6e7b454abecc9fb149f7a3e97d8d5d9ebaf0b46757b0",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
       "submissionStatus": 200
     },
     "https://textanalysis.tools/tools/text-similarity-calculator": {
-      "lastmod": "2026-11-23",
-      "fingerprint": "5ed7a744db1b6dc1949d03a4ae65d2a201eb54eb989184b3fcfb3a6eee12e6c2",
-      "submittedAt": "2026-11-23T15:31:41.808Z",
+      "lastmod": "2026-12-25",
+      "fingerprint": "531e3b0f1a9426686a390a476b692f277e8c8392f20acb2b71605fc15d574ff9",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
       "submissionStatus": 200
     },
     "https://textanalysis.tools/tools/tf-idf-calculator": {
-      "lastmod": "2026-11-23",
-      "fingerprint": "5d4c27ca727d55c47d0a2f84a0b8d601a13a1f6f8bba52688440c7228ca0dd03",
-      "submittedAt": "2026-11-23T15:31:41.808Z",
+      "lastmod": "2026-12-25",
+      "fingerprint": "29859ad1c7107558edf5ec2a29980a040de30e855bd861970a78f89bdd2116a0",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
       "submissionStatus": 200
     },
     "https://textanalysis.tools/tools/word-frequency-counter": {
-      "lastmod": "2026-11-23",
-      "fingerprint": "2639f425b9846a530c99a586e7e024fb077533c0d334c687932f388ae4d3220a",
-      "submittedAt": "2026-11-23T15:31:41.808Z",
+      "lastmod": "2026-12-25",
+      "fingerprint": "722711e0494930c123db7d0277cf96a364bfdd19865897e9f3a7bc10894e44a0",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
       "submissionStatus": 200
     },
     "https://textanalysis.tools/uk": {
       "lastmod": "2026-12-08",
-      "fingerprint": "571554d490d37b5a0ab3bb79ddd1c356cdb89e2206d039ba0678cd13bf871147",
-      "submittedAt": "2026-12-15T13:40:23.438Z",
+      "fingerprint": "3fdf82597e44356934524f584a8bba5d0d1757ec7db2ae40a0d129465aa1af6a",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
       "submissionStatus": 200
     },
     "https://textanalysis.tools/uk/agents": {
       "lastmod": "2026-11-02",
-      "fingerprint": "b09cbd995ac221c06fd335736af8031f94308af679bb2d4d3b6165df8b0ef1b1",
-      "submittedAt": "2026-11-02T11:17:04.183Z",
-      "submissionStatus": 202
+      "fingerprint": "e012baabe69fd68b9d903f37689c56f65642b76838cabd854fc3271d609040f9",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/uk/api-docs": {
       "lastmod": "2026-09-14",
-      "fingerprint": "d037b91e6439880939a332d568de5b470f9fcda1688eb157fe61cbe99ab50ad9"
+      "fingerprint": "279abcdcc3dd13a1f218185df6919ed8418f7ea6be7816f780d926253c800635",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/uk/bag-of-words-model": {
-      "lastmod": "2026-09-14",
-      "fingerprint": "88d17f0ad8fee6f67b69ec0a1477c5c18f4d778c54831c3da99bb6478decc8e8"
+      "lastmod": "2026-12-25",
+      "fingerprint": "1addff2e1597489de4fc507c0919bfde52e06b68aa026013342e61d8baf4e35e",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/uk/bag-of-words-vs-word2vec": {
       "lastmod": "2026-09-14",
-      "fingerprint": "d0aeb98b8a3ce353553e976331f041d4bc6ad74119a695df72630e543b1a9960"
+      "fingerprint": "9aa98da840adb6a9aa157e74cb619b1810eb1ef8ae9f5933dcf652f6d4371688",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/uk/cli": {
       "lastmod": "2026-09-14",
-      "fingerprint": "e2ddd00a9460499cf896ce3e3c62eb3dfc40d2818486ba6ee2633a0ca864ff83"
+      "fingerprint": "9467f09b2ce6401fae3d5dfde426546c8aed8e1799fbc9e98fbf3c1bfc0fd6de",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/uk/compare-texts-by-word-frequency": {
       "lastmod": "2026-09-14",
-      "fingerprint": "308643a2280e58f9b9d6dcbe062a73d44d64d94c5d227bdc43e8c4985a57dc30"
+      "fingerprint": "20aa75c4c932f5fce36918382570ddb5ed49633079bceadc21805b8d580c8553",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/uk/cosine-similarity-for-text": {
       "lastmod": "2026-09-14",
-      "fingerprint": "ab7dcdfba25d4b7a0da73f36dcf35a6afe27dee2643a55b9f541c5a7f3f23a18"
+      "fingerprint": "cc10f9a1047f9a33088abec2de45ffa9f9896f69f190b445c6d65eb8949e65e7",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/uk/guides": {
       "lastmod": "2026-09-14",
-      "fingerprint": "bf04acff34f2732a9fc379ffda6b5488eb9252e5d24a75f0a81906509774c756"
+      "fingerprint": "15b3fa7339f446862bff1aff4c1ddad33a69688adcee63e2b63f2bdfdc116fd9",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/uk/how-to-calculate-word-frequency": {
       "lastmod": "2026-09-14",
-      "fingerprint": "bfb3e4f0e45def1b32d8318dd2836c732a55d5576bde74bbfe52195cbd69bdf9"
+      "fingerprint": "83566540442db587e28df85d49ed5ad2f9bc67ae5a50997bb8ca1b0c3fc98282",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/uk/keyword-density-formula": {
       "lastmod": "2026-09-14",
-      "fingerprint": "8ae3327b8c787e32571f6dbcb559623811759900c8a93073bb3aa2ade2dff708"
+      "fingerprint": "378a542e09a06f265b238e718ef05da0e9ca39028cf1afb26422c4be0bfb66d7",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/uk/tf-idf-formula": {
       "lastmod": "2026-09-14",
-      "fingerprint": "15c7fd0c0424070fddbfe6918c09566d77ff4288919eac4b60bb8aa11f3cbca3"
+      "fingerprint": "e851bf508e1a08fa746e9baa673068a0f7489a3dc5752a5a8abfc2d74b4595c1",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/uk/tools": {
       "lastmod": "2026-09-14",
-      "fingerprint": "d0db6ed5769ca64d5ad92a7c980f01cdca418a09f7a0086e2d4ee01dfdc46173"
+      "fingerprint": "faad1d5969587de24de157796b8f10daa8e9eac506e4cae725a4d1f004794e49",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/uk/tools/bag-of-words-analyzer": {
-      "lastmod": "2026-11-23",
-      "fingerprint": "1569aa5a955af50c9e13c208c12ac34cf60ed2369a99070028dc4e3ed98fb1a7",
-      "submittedAt": "2026-11-23T15:31:41.808Z",
+      "lastmod": "2026-12-25",
+      "fingerprint": "f79c2898c024550cb84c3996129ab390dbae55aba131631f5c0955f4b1cb823e",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
       "submissionStatus": 200
     },
     "https://textanalysis.tools/uk/tools/bag-of-words-generator": {
-      "lastmod": "2026-11-23",
-      "fingerprint": "5c3924065067e2c06fb3c6331dd9290ee804519013354f68d25efc97ebdc4bef",
-      "submittedAt": "2026-11-23T15:31:41.808Z",
+      "lastmod": "2026-12-25",
+      "fingerprint": "aadd25d1055948ecb37db90057258866f40ff9e21d20e5d6d9bd7b067bb12795",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
       "submissionStatus": 200
     },
     "https://textanalysis.tools/uk/tools/keyword-density-checker": {
-      "lastmod": "2026-11-23",
-      "fingerprint": "bde3f1bdc75099b50de57f85e99821071a16759e5cf064e40804a580b1b44f85",
-      "submittedAt": "2026-11-23T15:31:41.808Z",
+      "lastmod": "2026-12-25",
+      "fingerprint": "9773dd8059814172735182b65d158d33e7dfa25efbc24914c614d693f7dbf6e7",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
       "submissionStatus": 200
     },
     "https://textanalysis.tools/uk/tools/ngram-analyzer": {
-      "lastmod": "2026-11-23",
-      "fingerprint": "cf647a3905a9fc3edccb46050b82a2fc99268e514c04332c6246575bd833d8ed",
-      "submittedAt": "2026-11-23T15:31:41.808Z",
+      "lastmod": "2026-12-25",
+      "fingerprint": "5053a8643b81638f38cb215c83d3f327f623968fd744ca440c31b7e21808f724",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
       "submissionStatus": 200
     },
     "https://textanalysis.tools/uk/tools/text-analysis-comparison": {
-      "lastmod": "2026-11-23",
-      "fingerprint": "518126a18ed1bc5c40badd537ac181de53f70b222606e64d3141a3d315050bea",
-      "submittedAt": "2026-11-23T15:31:41.808Z",
+      "lastmod": "2026-12-25",
+      "fingerprint": "598716ab395abf6be3ca6eb739ef10f83793069547a6c3d2f6dd200190cd1bb4",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
       "submissionStatus": 200
     },
     "https://textanalysis.tools/uk/tools/text-similarity-calculator": {
-      "lastmod": "2026-11-23",
-      "fingerprint": "15e38514bf8068549f3cc375e7ced9f25aca89fb98b84d862ade94a16ff7f058",
-      "submittedAt": "2026-11-23T15:31:41.808Z",
+      "lastmod": "2026-12-25",
+      "fingerprint": "7e50f4865cb9770c9722a6fe522afc9dc104ed5b77d94c993c4c43b11462e774",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
       "submissionStatus": 200
     },
     "https://textanalysis.tools/uk/tools/tf-idf-calculator": {
-      "lastmod": "2026-11-23",
-      "fingerprint": "9c8fe16c3eadef34a29ca20e342fd9bfa384befde0348be5225ddee79c5e3f14",
-      "submittedAt": "2026-11-23T15:31:41.808Z",
+      "lastmod": "2026-12-25",
+      "fingerprint": "64dbcd14b045c8feaf0a3fecb7d836e0a1c918a27cdfb64fa088d5208d803cc0",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
       "submissionStatus": 200
     },
     "https://textanalysis.tools/uk/tools/word-frequency-counter": {
-      "lastmod": "2026-11-23",
-      "fingerprint": "a71e7f0d901d634f87eaad3db8fddd5f4707308e23739836b8d213992b871581",
-      "submittedAt": "2026-11-23T15:31:41.808Z",
+      "lastmod": "2026-12-25",
+      "fingerprint": "831a6ceb652204d5213647a7a56b6983bee7a2c13a624967b626c96f66acae3c",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
       "submissionStatus": 200
     },
     "https://textanalysis.tools/uk/what-are-n-grams": {
       "lastmod": "2026-09-14",
-      "fingerprint": "13e7bf5fa040f26268c5b3f8f4587ead0a25e70bccf7ca04ef537c113003da61"
+      "fingerprint": "381acfcbac90421eb77193e458be516ab58672dcec78ea1e7d0daef0d1beaa6b",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     },
     "https://textanalysis.tools/what-are-n-grams": {
-      "lastmod": "2026-09-14",
-      "fingerprint": "f2d24a7f3d96b5abd972362e0a6906876e6ae853365b61ddeb28d3a2fceaa82b"
+      "lastmod": "2026-12-25",
+      "fingerprint": "c209c6ab0998ef14481ba15cf6ca5d416cdaac8898d5d7cf60c0361af943a405",
+      "submittedAt": "2026-12-25T09:22:36.504Z",
+      "submissionStatus": 200
     }
   }
 }
