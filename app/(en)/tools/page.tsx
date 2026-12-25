@@ -27,8 +27,11 @@ const liveTools=[
   ["/tools/text-similarity-calculator","Text Similarity Calculator","08","Measure cosine similarity between two texts using BoW or TF-IDF representations and inspect top contribution terms.","featured"],
 ];
 
+const schema={"@context":"https://schema.org","@type":"CollectionPage",name:title,description,inLanguage:"en",url:`${SITE_URL}${path}`,isPartOf:{"@type":"WebSite",name:SITE_NAME,url:SITE_URL},mainEntity:{"@type":"ItemList",itemListElement:liveTools.map(([href,name],index)=>({"@type":"ListItem",position:index+1,name,url:`${SITE_URL}${href}`}))}};
+
 export default function ToolsPage(){
   return <main className="tool-page">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/>
     <SiteHeader locale="en" active="tools" languagePaths={languagePaths(path)}/>
     <section className="tools-directory-hero"><nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><span>Tools</span></nav><p className="eyebrow">COMPLETE TOOL DIRECTORY</p><h1>All text analysis tools</h1><p>Choose a focused workflow for word frequency, keyword density, or document comparison. Every live tool exposes its calculations and processes pasted text without server storage.</p></section>
     <section className="tools-directory" aria-labelledby="available-tools">
@@ -43,6 +46,7 @@ export default function ToolsPage(){
       <Link href="/how-to-calculate-word-frequency"><span>GUIDE</span><h3>How to Calculate Word Frequency</h3><p>Counts, percentages, per-1,000 rates, tokenization, and a worked example.</p></Link>
       <Link href="/keyword-density-formula"><span>GUIDE</span><h3>Keyword Density Formula</h3><p>Exact phrase calculations, comparison rules, and why density is not a ranking score.</p></Link>
       <Link href="/bag-of-words-model"><span>NLP GUIDE</span><h3>Bag of Words Model</h3><p>How frequency tables become document vectors and machine-learning features.</p></Link>
+      <Link href="/bag-of-words-vs-word2vec"><span>NLP GUIDE</span><h3>Bag of Words vs Word2Vec</h3><p>When transparent frequency vectors or learned word embeddings better match the task.</p></Link>
       <Link href="/tf-idf-formula"><span>NLP GUIDE</span><h3>TF-IDF Formula</h3><p>Normalized term frequency, smoothed IDF, corpus effects, and a worked example.</p></Link>
       <Link href="/cosine-similarity-for-text"><span>NLP GUIDE</span><h3>Cosine Similarity for Text</h3><p>Vector overlap, BoW versus TF-IDF weighting, contributions, and limits.</p></Link>
       <Link href="/what-are-n-grams"><span>NLP GUIDE</span><h3>What Are N-grams?</h3><p>Unigrams through longer windows, denominator rules, filtering, and practical uses.</p></Link>

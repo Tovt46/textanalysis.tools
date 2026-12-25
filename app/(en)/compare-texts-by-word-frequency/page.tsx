@@ -20,7 +20,7 @@ export const metadata:Metadata={
 const schema={
   "@context":"https://schema.org","@type":"TechArticle",
   headline:"How to Compare Texts by Word Frequency",
-  description,inLanguage:"en",datePublished:"2026-07-26",dateModified:"2026-07-26",
+  description,inLanguage:"en",datePublished:"2026-07-26",dateModified:"2026-10-12",
   mainEntityOfPage:`${SITE_URL}${path}`,publisher:{"@type":"Organization",name:SITE_NAME,url:SITE_URL},
   about:["text comparison","word frequency","document revision","normalized frequency"],
 };
@@ -31,7 +31,7 @@ export default function CompareTextsByWordFrequencyPage(){
     <SiteHeader locale="en" active="guide" languagePaths={languagePaths(path)}/>
     <article>
       <div className="article-hero">
-        <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><span>Compare texts by word frequency</span></nav>
+        <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/guides">Guides</Link><span>/</span><span>Compare texts by word frequency</span></nav>
         <p className="eyebrow">REVISION ANALYSIS · NORMALIZED A/B WORKFLOW</p>
         <h1>How to Compare Texts by Word Frequency</h1>
         <p className="article-deck">A character diff shows which exact lines changed. A frequency comparison answers a different question: how did the vocabulary, phrase mix, and normalized emphasis change between version A and version B?</p>

@@ -73,8 +73,11 @@ const ngramExample=`{
   "limit": 500
 }`;
 
+const schema={"@context":"https://schema.org","@type":"TechArticle",headline:"Text analysis API for agents and apps",description,inLanguage:"en",mainEntityOfPage:`${SITE_URL}${path}`,publisher:{"@type":"Organization",name:SITE_NAME,url:SITE_URL}};
+
 export default function ApiDocsPage(){
   return <main className="article-page">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/>
     <SiteHeader locale="en" active="api" languagePaths={languagePaths(path)}/>
     <article>
       <div className="article-hero"><nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><span>API documentation</span></nav><p className="eyebrow">PUBLIC API · NO API KEY</p><h1>Text analysis API for agents and apps</h1><p className="article-deck">Send text or a public URL and receive structured JSON. Analyze one input, build vectors, or compare two versions. Requests are stateless: submitted content is processed and not stored.</p><div className="article-actions"><a className="primary-article-cta" href="#quickstart">Start with one request</a><a href="/openapi.json">Read OpenAPI specification →</a><Link href="/cli">Prefer local CLI? →</Link></div></div>
