@@ -325,20 +325,26 @@ test("an untouched example does not stand in for the reader's own texts",async({
 
 test("a review without cards says whether the text changed",async({page})=>{
   const compare=async(before,after)=>{
-    await page.goto("/tools/rewrite-review");
-    if(await page.getByRole("button",{name:"Compare my texts",exact:true}).count())await page.getByRole("button",{name:"Compare my texts",exact:true}).click();
     await page.getByTestId("original-text").fill(before);
     await page.getByTestId("current-version-input").fill(after);
     await page.getByRole("button",{name:/Compare texts/}).click();
+    await expect(page.getByTestId("workspace-revision")).toHaveText("1");
     await expect(page.getByTestId("review-queue")).toHaveCount(0);
-    return page.locator(".evidence-empty").first();
   };
+  const startOver=()=>page.getByRole("button",{name:"Compare my texts",exact:true}).click();
+  const message=page.locator(".evidence-empty").first();
   const samples=page.locator(".evidence-change-samples");
-  await expect(await compare("The guide is clear. Readers finish the task.","The guide is clear. Readers finish the task.")).toHaveText("The two versions match. There is nothing to review.");
-  await expect(await compare("The guide is clear. Readers finish the task.","The guide is clear. Readers complete the task.")).toHaveText("We did not recognize a price or condition change, but the text did change. Read the added and removed lines below before you publish.");
+  await page.goto("/tools/rewrite-review?mode=own");
+  await compare("The guide is clear. Readers finish the task.","The guide is clear. Readers finish the task.");
+  await expect(message).toHaveText("The two versions match. There is nothing to review.");
+  await startOver();
+  await compare("The guide is clear. Readers finish the task.","The guide is clear. Readers complete the task.");
+  await expect(message).toHaveText("We did not recognize a price or condition change, but the text did change. Read the added and removed lines below before you publish.");
   await expect(samples).toContainText("Readers complete the task.");
   await expect(samples).not.toContainText("The guide is clear.");
-  await expect(await compare("The guide is clear. Readers finish the task.","Readers finish the task. The guide is clear.")).toHaveText("Every sentence appears in both versions. Check the order, repeats, and punctuation before you publish.");
+  await startOver();
+  await compare("The guide is clear. Readers finish the task.","Readers finish the task. The guide is clear.");
+  await expect(message).toHaveText("Every sentence appears in both versions. Check the order, repeats, and punctuation before you publish.");
   await expect(samples).toContainText("No added or rewritten sentences.");
 });
 
