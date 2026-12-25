@@ -2,7 +2,7 @@
 
 import { FormEvent,useEffect,useMemo,useState } from "react";
 import Link from "next/link";
-import type { analyzeWordFrequency } from "./lib/analyze";
+import { cleanAnalysisText,type analyzeWordFrequency } from "./lib/analyze";
 import { trackEvent } from "./lib/analytics";
 import { AnalysisProgress,hasPartialBrowserResult,isAnalysisAbort,PartialResultNotice,useBrowserAnalysis,validateBrowserInputs } from "./lib/browser-analysis";
 import { DEFAULT_STOPWORD_TEXT,parseStopwordText,type TextLanguage } from "./lib/stopwords";
@@ -64,6 +64,13 @@ export default function WordFrequencyTool({uiLang="en"}:{uiLang?:UiLang}){
   const sourceCopy=SOURCE_WORKFLOW_COPY[uiLang];
   const contextsOpen=selectedTerm!==null;
   const contextIndex=useMemo(()=>analyzedSource&&contextsOpen?buildContextIndex(analyzedSource.text,analyzedSource.options):null,[analyzedSource,contextsOpen]);
+
+  // Keeping stop words cannot help a text whose letters the counter does not read.
+  const unsupportedScript=useMemo(()=>{
+    if(!analyzedSource||result?.rows.length!==0)return false;
+    const text=cleanAnalysisText(analyzedSource.text);
+    return /\p{L}/u.test(text)&&!/[\p{Script=Latin}\p{Script=Cyrillic}]/u.test(text);
+  },[analyzedSource,result]);
 
   function invalidateResult(){cancel();setResult(null);setSelectedTerm(null);setAnalyzedSource(null);setError("");setPreviewing(false);}
   function openContexts(term:string){setSelectedTerm(term);trackEvent("context_opened",{tool:"word_frequency_counter",source_type:sourceType});}
@@ -230,7 +237,7 @@ export default function WordFrequencyTool({uiLang="en"}:{uiLang?:UiLang}){
         {!result?<div className="frequency-waiting" aria-busy={loading}>
           <div className="frequency-placeholder-bars" aria-hidden="true"><i/><i/><i/><i/><i/></div>
           <h3>{loading?copy.loading:workbenchCopy.ready}</h3><p>{workbenchCopy.start}</p>
-        </div>:result.rows.length===0?<div className="no-frequency-results"><h3>{copy.emptyTitle}</h3><p>{copy.emptyText}</p></div>:<>
+        </div>:result.rows.length===0?<div className="no-frequency-results"><h3>{copy.emptyTitle}</h3><p>{unsupportedScript?copy.emptyScript:copy.emptyText}</p></div>:<>
           <div className="frequency-table-meta"><span>{formatNumber(filteredRows.length,uiLang)} {copy.matching}</span>{filteredRows.length>DISPLAY_LIMIT&&<span>{copy.showing}</span>}</div>
           <div className="table-scroll" tabIndex={0} role="region" aria-label={copy.results}><table className="frequency-table"><thead><tr><th scope="col">#</th><th scope="col" aria-sort={sortKey==="term"?(sortDirection==="asc"?"ascending":"descending"):undefined}><button type="button" onClick={()=>changeSort("term")}>{copy.word}{sortArrow("term")}</button></th><th scope="col" aria-sort={sortKey==="count"?(sortDirection==="asc"?"ascending":"descending"):undefined}><button type="button" onClick={()=>changeSort("count")}>{copy.count}{sortArrow("count")}</button></th><th scope="col" aria-sort={sortKey==="percentage"?(sortDirection==="asc"?"ascending":"descending"):undefined}><button type="button" onClick={()=>changeSort("percentage")}>{copy.percentage}{sortArrow("percentage")}</button></th><th scope="col" aria-sort={sortKey==="per1000"?(sortDirection==="asc"?"ascending":"descending"):undefined}><button type="button" onClick={()=>changeSort("per1000")}>{copy.per1000}{sortArrow("per1000")}</button></th></tr></thead><tbody>{shownRows.map((row,index)=><tr key={row.term}><td>{index+1}</td><td><ContextTermButton term={row.term} selected={selectedTerm===row.term} panelId="frequency-contexts" locale={uiLang} onSelect={()=>openContexts(row.term)}/><span className="frequency-term-bar" style={{width:`${Math.min(100,row.count/Math.max(1,result.rows[0]?.count??1)*100)}%`}} aria-hidden="true"/></td><td>{formatNumber(row.count,uiLang)}</td><td>{row.percentage.toFixed(row.percentage<0.1?3:2)}%</td><td>{row.per1000.toFixed(row.per1000<1?2:1)}</td></tr>)}</tbody></table></div>
           {!filteredRows.length&&<p className="empty-filter">{copy.noMatch}</p>}

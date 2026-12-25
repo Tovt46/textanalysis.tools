@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+Word counts, vocabulary size, and percentages can differ from 0.2.0 for the
+texts described below. The API, CLI, MCP server, and web tools share these rules.
+
+- detect Russian and Ukrainian by counting their distinctive letters, so one
+  Ukrainian place name no longer applies the Ukrainian stop-word list to a
+  Russian text, and Latin terms no longer turn a Cyrillic text into English
+- keep Latin and Cyrillic words with any diacritics whole (“naïve”, “São”)
+- read the apostrophes U+2019 and U+02BC as one character and ignore soft hyphens
+- add “её”, “ещё”, and “неё” to the default Russian stop-word list
+
 ## 0.2.0 — 2026-08-02
 
 - add localized runnable examples and JSON copy actions to all eight web tools

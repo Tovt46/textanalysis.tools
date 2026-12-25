@@ -25,11 +25,27 @@ export type AnalyzeInput = {
 
 type TokenizationOptions=Pick<AnalyzeInput,"keepNumbers"|"minimumTokenLength">;
 
+// Latin and Cyrillic words, with any diacritics. Combining marks stay attached to their letter.
+export const WORD_PATTERN = /[\p{Script=Latin}\p{Script=Cyrillic}\u0300-\u036f\p{N}']+/gu;
+
+export function normalizeForTokens(text: string) {
+  return text
+    .normalize("NFKC")
+    .replace(/\u00ad/g, "")
+    .toLowerCase()
+    .replace(/i\u0307/g, "i")
+    .replace(/[\u2019\u02bc]/g, "'");
+}
+
 function detectLanguage(text: string): Lang {
   const lower = text.toLowerCase();
-  const cyrillic = (lower.match(/[а-яёіїєґ]/g) || []).length;
-  const latin = (lower.match(/[a-záéíóúüñ]/g) || []).length;
-  if (cyrillic > latin) return /[іїєґ]/.test(lower) ? "uk" : "ru";
+  const count = (pattern: RegExp) => (lower.match(pattern) || []).length;
+  const cyrillic = count(/\p{Script=Cyrillic}/gu);
+  const latin = count(/\p{Script=Latin}/gu);
+  // A Russian or Ukrainian text can hold many Latin terms, so 30% Cyrillic letters is enough.
+  if (cyrillic > 0 && cyrillic / (cyrillic + latin) >= 0.3) {
+    return count(/[іїєґ]/g) > count(/[ыэъё]/g) ? "uk" : "ru";
+  }
   const words=lower.match(/[a-záéíóúüñ]+/g) || [];
   const spanishHints=new Set(["el","la","los","las","de","del","que","en","por","para","con","una","un","es","son","como","más","pero","sus","este","esta"]);
   const englishHints=new Set(["the","and","of","to","in","for","with","is","are","that","this","from","as","on","by","an","be","or"]);
@@ -76,12 +92,12 @@ function normalizedMinimumTokenLength(value:unknown){
 
 export function tokenizeAnalysisTerms(text:string,{keepNumbers=false,minimumTokenLength=1}:TokenizationOptions={}){
   const minimumLength=normalizedMinimumTokenLength(minimumTokenLength);
-  const matches = text.normalize("NFKC").toLowerCase().replaceAll("’", "'").match(/[a-záéíóúüñа-яёіїєґ0-9']+/gi) || [];
+  const matches = normalizeForTokens(text).match(WORD_PATTERN) || [];
   return matches
     .map((token) => token.replace(/^'+|'+$/g, ""))
     .filter((token) => {
       if(!token)return false;
-      if(/^\d+$/.test(token))return keepNumbers;
+      if(/^\p{N}+$/u.test(token))return keepNumbers;
       return token.length>=minimumLength;
     });
 }
@@ -94,11 +110,11 @@ function tokenize(text: string, lang: Lang, keepStopwords: boolean, stopwords = 
 export function countAnalysisTokens(text:string,stopAfter=Number.MAX_SAFE_INTEGER,{keepNumbers=false,minimumTokenLength=1}:TokenizationOptions={}){
   let count=0;
   const minimumLength=normalizedMinimumTokenLength(minimumTokenLength);
-  const normalized=cleanAnalysisText(text).normalize("NFKC").toLowerCase().replaceAll("’", "'");
-  for(const match of normalized.matchAll(/[a-záéíóúüñа-яёіїєґ0-9']+/gi)){
+  const normalized=normalizeForTokens(cleanAnalysisText(text));
+  for(const match of normalized.matchAll(WORD_PATTERN)){
     const token=match[0].replace(/^'+|'+$/g,"");
     if(!token)continue;
-    if(/^\d+$/.test(token)){
+    if(/^\p{N}+$/u.test(token)){
       if(!keepNumbers)continue;
     }else if(token.length<minimumLength)continue;
     count+=1;

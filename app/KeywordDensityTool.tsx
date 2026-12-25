@@ -25,7 +25,7 @@ type SortKey="term"|"count"|"percentage"|"per1000";
 type SortDirection="asc"|"desc";
 type LockedSettings={language:"auto"|TextLanguage;keepStopwords:boolean;trackedKeywords:string;stopwordLists:Record<TextLanguage,string[]>};
 type AnalyzedSource={text:string;options:ContextIndexOptions;settings:LockedSettings};
-type Baseline={label:string;source:AnalyzedSource};
+type Baseline={label:string;source:AnalyzedSource;languageDetected:boolean};
 
 const STOPWORDS_KEY="bow-zipf-stopwords-v1";
 const DISPLAY_LIMIT=500;
@@ -161,12 +161,15 @@ export default function KeywordDensityTool({uiLang="en"}:{uiLang?:UiLang}){
   function resetStopwords(){updateStopwords(DEFAULT_STOPWORD_TEXT[editorLanguage]);}
   function saveAsA(){
     if(!result||!analyzedSource)return;
-    setBaseline({label:`${copy.labelA} · ${formatNumber(result.wordCount,uiLang)} ${copy.labelWords}`,source:analyzedSource});
+    // Result B must use the stop-word list that A was counted with, even when the language was detected.
+    const languageDetected=analyzedSource.settings.language==="auto";
+    setBaseline({label:`${copy.labelA} · ${formatNumber(result.wordCount,uiLang)} ${copy.labelWords}`,languageDetected,source:{...analyzedSource,settings:{...analyzedSource.settings,language:result.language}}});
+    setLanguage(result.language);
     invalidateResult();pageSource.clear();setSource("");
     trackEvent("comparison_result_saved",{tool:"keyword_density_checker",word_count:result.wordCount});
     window.scrollTo({top:0,behavior:"smooth"});
   }
-  function clearBaseline(){invalidateResult();setBaseline(null);}
+  function clearBaseline(){invalidateResult();if(baseline?.languageDetected)setLanguage("auto");setBaseline(null);}
   function changeSort(value:SortKey){
     if(value===sortKey)setSortDirection(current=>current==="asc"?"desc":"asc");
     else{setSortKey(value);setSortDirection(value==="term"?"asc":"desc");}
