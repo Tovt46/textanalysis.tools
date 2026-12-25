@@ -1,8 +1,22 @@
 import type {Metadata} from "next";
 import Link from "next/link";
 import {SiteFooter,SiteHeader} from "../../SiteChrome";
-import {SITE_URL} from "../../seo-metadata";
-export const metadata:Metadata={metadataBase:new URL(SITE_URL),title:'About Text Analysis Tools',alternates:{canonical:"/about"}};
+import {SITE_MANIFEST,SITE_SOCIAL_IMAGE,SITE_ICONS,SITE_NAME,SITE_URL} from "../../seo-metadata";
+
+const path="/about";
+const title="About Text Analysis Tools";
+const description="Free word frequency, keyword density, n-gram, TF-IDF, and similarity analysis in your browser, through a public API, or with a local CLI and MCP server.";
+
+export const metadata:Metadata={
+  metadataBase:new URL(SITE_URL),
+  title,
+  description,
+  alternates:{canonical:path},
+  openGraph:{type:"website",url:path,siteName:SITE_NAME,title,description,locale:"en_US",images:[SITE_SOCIAL_IMAGE]},
+  twitter:{card:"summary_large_image",title,description,images:[SITE_SOCIAL_IMAGE]},
+  icons:SITE_ICONS,
+  manifest:SITE_MANIFEST,
+};
 export const revalidate=300;
 
 export default function Page(){
