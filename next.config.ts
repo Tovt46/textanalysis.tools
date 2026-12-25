@@ -16,6 +16,8 @@ function deploymentRevision(){
 
 const nextConfig: NextConfig = {
   expireTime: 300,
+  // app/global-not-found.tsx answers addresses that no root layout covers.
+  experimental:{globalNotFound:true},
   webpack(config){
     // Next excludes its own files from webpack cache dependencies. A template
     // compatibility fix must therefore participate in the cache version.
