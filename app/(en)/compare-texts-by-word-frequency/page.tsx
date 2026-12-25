@@ -119,7 +119,7 @@ export default function CompareTextsByWordFrequencyPage(){
             </ul>
           </section>
           <section className="article-final-cta">
-            <p className="eyebrow">TEXT OR URL · COMPLETE A/B EXPORT</p>
+            <p className="eyebrow">TEXT OR URL · CSV AND JSON EXPORT</p>
             <h2>Inspect what changed beyond the line diff</h2>
             <p>Compare normalized word and bigram frequency with one synchronized preprocessing configuration.</p>
             <Link href="/tools/text-analysis-comparison">Open the text comparison tool <span>→</span></Link>
