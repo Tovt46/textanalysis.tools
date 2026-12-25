@@ -19,7 +19,7 @@ export const metadata:Metadata={
 const schema={
   "@context":"https://schema.org","@type":"TechArticle",
   headline:"What Are N-grams? Unigrams, Bigrams, Trigrams, and Longer Sequences",
-  description,inLanguage:"en",datePublished:"2026-07-26",dateModified:"2026-07-26",
+  description,inLanguage:"en",datePublished:"2026-07-26",dateModified:"2026-12-25",
   mainEntityOfPage:`${SITE_URL}${path}`,publisher:{"@type":"Organization",name:SITE_NAME,url:SITE_URL},
   about:["n-grams","unigrams","bigrams","trigrams","tokenization"],
 };
@@ -93,7 +93,7 @@ export default function WhatAreNgramsPage(){
             <p className="section-number">05</p>
             <h2>Stop Words and Minimum Counts Change What You See</h2>
             <p>The analyzer builds n-gram windows from the original normalized token sequence. When default stop words are excluded, it hides a sequence only when every token in that sequence is a stop word. It does not remove words first and then join previously non-adjacent tokens. This preserves the phrase order that actually appeared in the source.</p>
-            <p>A minimum-count filter can hide one-off sequences from the visible table. It does not alter the underlying token count or denominator. Exports contain the rows that match the selected filter and result limit.</p>
+            <p>A minimum-count filter can hide one-off sequences from the visible table. It does not alter the underlying token count or denominator. Exports include every returned row, up to 5,000, whatever minimum count you set on screen.</p>
             <div className="article-callout subtle"><b>Keep settings aligned</b><p>Compare n-gram tables only when n, language, stop-word behavior, and input-cleanup rules are the same.</p></div>
           </section>
           <section id="uses">
@@ -119,7 +119,7 @@ export default function WhatAreNgramsPage(){
             </ul>
           </section>
           <section className="article-final-cta">
-            <p className="eyebrow">1–10 TOKENS · FULL EXPORT</p>
+            <p className="eyebrow">1–10 TOKENS · CSV AND JSON EXPORT</p>
             <h2>Count phrase windows in text or a webpage</h2>
             <p>Choose n, inspect the exact denominator, filter recurring sequences, and export the table.</p>
             <Link href="/tools/ngram-analyzer">Open the N-gram analyzer <span>→</span></Link>

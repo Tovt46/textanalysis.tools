@@ -39,7 +39,7 @@ export default function TfIdfCalculatorPage(){
         <h2>Calculate TF-IDF for a corpus of 2–10 documents</h2>
         <p>Add the texts you want to compare, or enter their public webpage URLs. Each document has a table with its raw count, term frequency (TF), document frequency, inverse document frequency (IDF), and final TF-IDF weight. The terms that stand out may differ between documents; change tabs to see which score highest in each.</p>
         <p>TF divides a term’s count by the analyzed word count of its document. For document frequency, what matters is how many documents contain that term, rather than how many times they use it. The calculator multiplies TF by IDF, using the natural logarithm in the smoothed IDF formula below.</p>
-        <div className="formula-grid"><div><span>TF</span><code>term frequency ÷ analyzed words</code></div><div><span>IDF</span><code>log((N + 1) ÷ (df + 1)) + 1</code></div></div>
+        <div className="formula-grid"><div><span>TF</span><code>term count ÷ analyzed words</code></div><div><span>IDF</span><code>log((N + 1) ÷ (df + 1)) + 1</code></div></div>
       </section>
       <section>
         <p className="section-number">WORKED EXAMPLE</p>
