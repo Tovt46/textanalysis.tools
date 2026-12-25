@@ -35,7 +35,7 @@ export default function TfIdfFormulaPage(){
     <SiteHeader locale="en" active="guide" languagePaths={languagePaths(path)}/>
     <article>
       <div className="article-hero">
-        <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><span>TF-IDF formula</span></nav>
+        <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/guides">Guides</Link><span>/</span><span>TF-IDF formula</span></nav>
         <p className="eyebrow">NLP FUNDAMENTALS · WORKED EXAMPLE</p>
         <h1>TF-IDF Formula: How the Weight Is Calculated</h1>
         <p className="article-deck">TF-IDF gives a term more weight when it is frequent inside one document but less common across the corpus. The useful part is not the acronym: it is knowing which term-frequency definition, inverse-document-frequency formula, and preprocessing rules produced the number.</p>

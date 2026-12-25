@@ -30,7 +30,7 @@ export default function WhatAreNgramsPage(){
     <SiteHeader locale="en" active="guide" languagePaths={languagePaths(path)}/>
     <article>
       <div className="article-hero">
-        <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><span>What are N-grams?</span></nav>
+        <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/guides">Guides</Link><span>/</span><span>What are N-grams?</span></nav>
         <p className="eyebrow">TEXT FEATURES · PHRASE FREQUENCY</p>
         <h1>What Are N-grams?</h1>
         <p className="article-deck">An n-gram is a consecutive sequence of n tokens. Unigrams contain one token, bigrams contain two, and trigrams contain three. Counting these windows preserves a small amount of local word order without requiring a semantic language model.</p>

@@ -36,7 +36,7 @@ export default function BagOfWordsModelPage(){
 
     <article>
       <div className="article-hero">
-        <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><span>Bag of Words model</span></nav>
+        <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/guides">Guides</Link><span>/</span><span>Bag of Words model</span></nav>
         <p className="eyebrow">NLP FUNDAMENTALS · PRACTICAL GUIDE</p>
         <h1>Bag of Words Model: How It Works in NLP</h1>
         <p className="article-deck">The Bag of Words model turns text into a simple numerical representation by counting words. It is easy to inspect, quick to compute, and still useful for text classification, document comparison, keyword-frequency analysis, and SEO content review.</p>

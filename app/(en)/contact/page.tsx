@@ -1,8 +1,22 @@
 import type {Metadata} from "next";
 import Link from "next/link";
 import {SiteFooter,SiteHeader} from "../../SiteChrome";
-import {SITE_URL} from "../../seo-metadata";
-export const metadata:Metadata={metadataBase:new URL(SITE_URL),title:'Contact Text Analysis Tools',alternates:{canonical:"/contact"}};
+import {SITE_MANIFEST,SITE_SOCIAL_IMAGE,SITE_ICONS,SITE_NAME,SITE_URL} from "../../seo-metadata";
+
+const path="/contact";
+const title="Contact Text Analysis Tools";
+const description="Email Text Analysis Tools with questions, feedback, or privacy requests, or report a reproducible bug in the public GitHub issue tracker.";
+
+export const metadata:Metadata={
+  metadataBase:new URL(SITE_URL),
+  title,
+  description,
+  alternates:{canonical:path},
+  openGraph:{type:"website",url:path,siteName:SITE_NAME,title,description,locale:"en_US",images:[SITE_SOCIAL_IMAGE]},
+  twitter:{card:"summary_large_image",title,description,images:[SITE_SOCIAL_IMAGE]},
+  icons:SITE_ICONS,
+  manifest:SITE_MANIFEST,
+};
 export const revalidate=300;
 
 export default function Page(){

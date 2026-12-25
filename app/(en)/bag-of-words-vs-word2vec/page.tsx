@@ -40,7 +40,7 @@ export default function BagOfWordsVsWord2VecPage(){
 
     <article>
       <div className="article-hero">
-        <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/bag-of-words-model">Bag of Words model</Link><span>/</span><span>BoW vs Word2Vec</span></nav>
+        <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/guides">Guides</Link><span>/</span><span>BoW vs Word2Vec</span></nav>
         <p className="eyebrow">NLP COMPARISON · PRACTICAL GUIDE</p>
         <h1>Bag of Words vs Word2Vec: What’s the Difference?</h1>
         <p className="article-deck"><strong>Bag of Words</strong> represents a document with visible word counts. <strong>Word2Vec</strong> learns a dense vector for each word from its surrounding context. One is simple and directly interpretable; the other captures semantic relationships between words.</p>
