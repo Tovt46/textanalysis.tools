@@ -289,6 +289,59 @@ test("rewrite example and own-text sessions leave an expert workspace and its no
   expect(failures).toEqual([]);
 });
 
+test("the example opens on its first change on a laptop and a phone",async({page})=>{
+  for(const viewport of [{width:1366,height:768},{width:375,height:812}]){
+    await page.setViewportSize(viewport);
+    // The second visit finds the example already saved in this tab.
+    for(const visit of ["first","second"]){
+      await page.goto("/");
+      await page.getByTestId("rewrite-example-link").click();
+      const heading=page.getByRole("heading",{name:"Changes to review",exact:true});
+      await expect(heading).toBeFocused();
+      const position=()=>page.evaluate(()=>{
+        const top=selector=>document.querySelector(selector).getBoundingClientRect().top;
+        return {heading:Math.round(top("#analysis-stage")),card:Math.round(top('[data-testid="review-item"]')),fold:window.innerHeight};
+      });
+      await expect.poll(async()=>(await position()).heading,`${visit} visit at ${viewport.width}px`).toBeLessThan(80);
+      const settled=await position();
+      expect(settled.heading).toBeGreaterThanOrEqual(0);
+      expect(settled.card).toBeLessThan(settled.fold*.75);
+    }
+  }
+});
+
+test("an untouched example does not stand in for the reader's own texts",async({page})=>{
+  await page.goto("/");
+  await page.getByTestId("rewrite-example-link").click();
+  await expect(page.getByTestId("current-text")).toHaveValue(/Fieldnote Pro costs \$19/);
+  await page.goto("/");
+  await page.getByTestId("home-rewrite-entry").locator('a[href="/tools/rewrite-review?mode=own"]').click();
+  await expect(page.getByTestId("original-text")).toHaveValue("");
+  await expect(page.getByTestId("current-version-input")).toHaveValue("");
+  await expect(page.getByTestId("saved-review-notice")).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByTestId("original-text")).toHaveValue("");
+});
+
+test("a review without cards says whether the text changed",async({page})=>{
+  const compare=async(before,after)=>{
+    await page.goto("/tools/rewrite-review");
+    if(await page.getByRole("button",{name:"Compare my texts",exact:true}).count())await page.getByRole("button",{name:"Compare my texts",exact:true}).click();
+    await page.getByTestId("original-text").fill(before);
+    await page.getByTestId("current-version-input").fill(after);
+    await page.getByRole("button",{name:/Compare texts/}).click();
+    await expect(page.getByTestId("review-queue")).toHaveCount(0);
+    return page.locator(".evidence-empty").first();
+  };
+  const samples=page.locator(".evidence-change-samples");
+  await expect(await compare("The guide is clear. Readers finish the task.","The guide is clear. Readers finish the task.")).toHaveText("The two versions match. There is nothing to review.");
+  await expect(await compare("The guide is clear. Readers finish the task.","The guide is clear. Readers complete the task.")).toHaveText("We did not recognize a price or condition change, but the text did change. Read the added and removed lines below before you publish.");
+  await expect(samples).toContainText("Readers complete the task.");
+  await expect(samples).not.toContainText("The guide is clear.");
+  await expect(await compare("The guide is clear. Readers finish the task.","Readers finish the task. The guide is clear.")).toHaveText("Every sentence appears in both versions. Check the order, repeats, and punctuation before you publish.");
+  await expect(samples).toContainText("No added or rewritten sentences.");
+});
+
 test("rewrite comparison requires both versions and keeps advanced agent setup out of the first session",async({page})=>{
   await page.goto("/tools/rewrite-review?mode=own");
   await expect(page.getByText("Review goal and single-text workspace",{exact:true})).toHaveCount(0);

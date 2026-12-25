@@ -3,7 +3,7 @@ import {compareAnalysisResults} from "./comparison";
 import {isPrivacyClaim} from "./privacy-claims";
 
 export const EVIDENCE_WORKSPACE_VERSION=2 as const;
-export const WORKSPACE_ANALYSIS_VERSION=3 as const;
+export const WORKSPACE_ANALYSIS_VERSION=4 as const;
 export const MAX_WORKSPACE_TEXT_CHARS=100_000;
 export const MAX_FOCUS_TERMS=20;
 export const MAX_FINDINGS=50;
@@ -244,8 +244,14 @@ function buildChangeMap(originalText:string,currentText:string,wordDelta:number,
   return{
     baselineBlocks:baseline.length,currentBlocks:current.length,retainedBlocks,addedBlocks:added.length,removedBlocks:removed.length,
     wordDelta,wordDeltaPercent:baselineWords?Number(((wordDelta/baselineWords)*100).toFixed(1)):0,
-    addedSamples:added.slice(0,5).map(item=>excerpt(item)),removedSamples:removed.slice(0,5).map(item=>excerpt(item)),
+    addedSamples:changedSentences(added,originalText).slice(0,5).map(item=>excerpt(item)),removedSamples:changedSentences(removed,currentText).slice(0,5).map(item=>excerpt(item)),
   };
+}
+
+// Inside a changed block, keep only the sentences that the other version does not have.
+function changedSentences(blocks:string[],otherText:string){
+  const other=new Set(claimSegments(otherText).map(normalizeComparable));
+  return blocks.flatMap(claimSegments).filter(sentence=>!other.has(normalizeComparable(sentence)));
 }
 
 function claimSegments(text:string){
@@ -343,10 +349,48 @@ function missingConditions(originalText:string,currentText:string){
   return [...new Set(claimSegments(originalText))].filter(segment=>{
     const qualifiers=[
       ...segment.matchAll(/\b(?:for|to)\s+[^.!?;\n]{1,120}?\bonly\b/gi),
-      ...segment.matchAll(/\b(?:only\s+(?:if|when|for|with|after|before|within|on)|unless|except(?:\s+for)?|subject\s+to|provided\s+that|excluding|excludes|within\s+\d+)\b[^.!?\n]*/gi),
+      ...segment.matchAll(/^\W*(?:[\w-]+\s+){1,4}only(?=\W*$)/gi),
+      ...segment.matchAll(/\b(?:only\s+(?:if|when|for|with|after|before|within|on)|unless|except(?:\s+for)?|subject\s+to|provided\s+that|exclud(?:e|es|ed|ing)|not\s+(?:available|included|eligible|valid)|requires?|billed\s+(?:annually|yearly|quarterly|monthly|upfront|in\s+advance)|within\s+\d+)\b[^.!?\n]*/gi),
     ].map(match=>normalizeComparable(match[0]));
     return qualifiers.some(qualifier=>!current.includes(qualifier));
   }).slice(0,3);
+}
+
+// Values a rewrite can change without changing the sentence around them.
+// Compare the values alone, so “within 30 days” and “30-day” count as the same number.
+const MONTHS="jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?";
+const VALUE_PATTERN=new RegExp([
+  `\\b(?:${MONTHS})\\.?\\s+\\d{1,2}(?:st|nd|rd|th)?\\b`,
+  `\\b\\d{1,2}(?:st|nd|rd|th)?\\s+(?:${MONTHS})\\b`,
+  "[$€£]\\s?\\d[\\d,]*(?:\\.\\d+)?",
+  "\\b\\d[\\d,]*(?:\\.\\d+)?(?:\\s?%|\\s+percent\\b)?",
+  "\\bunlimited\\b",
+].join("|"),"gi");
+
+function valueKey(value:string){
+  const key=value.toLowerCase().replace(/,/g,"").replace(/\s*percent$/,"%").replace(/([$€£])\s+/,"$1").replace(/\s+%/,"%");
+  const date=key.match(new RegExp(`^(?:(${MONTHS})\\.?\\s+(\\d{1,2})|(\\d{1,2})(?:st|nd|rd|th)?\\s+(${MONTHS}))`));
+  return date?`${(date[1]||date[4]).slice(0,3)} ${date[2]||date[3]}`:key;
+}
+
+function valuesBySentence(text:string){
+  return text.split(/\r?\n+/).flatMap(line=>{
+    // “1.” at the start of a line numbers a list item. It is not a fact.
+    const body=line.trim().replace(/^\d{1,2}[.)]\s+/,"");
+    const sentences=claimSegments(line);
+    return [...body.matchAll(VALUE_PATTERN)].map(match=>({key:valueKey(match[0]),shown:match[0].trim(),sentence:sentences.find(item=>item.includes(match[0]))||body}));
+  });
+}
+
+function changedValues(originalText:string,currentText:string){
+  const original=valuesBySentence(originalText);
+  const current=valuesBySentence(currentText);
+  const inOriginal=new Set(original.map(item=>item.key));
+  const inCurrent=new Set(current.map(item=>item.key));
+  return{
+    lost:original.filter(item=>!inCurrent.has(item.key)),
+    added:current.filter(item=>!inOriginal.has(item.key)),
+  };
 }
 
 function buildReviewQueue(analysisId:string,originalText:string,currentText:string,claims:WorkspaceClaim[],summary:WorkspaceClaimSummary[],changeMap:WorkspaceChangeMap,baselineFocus:Array<{term:string;count:number}>,currentFocus:Array<{term:string;count:number}>){
@@ -378,10 +422,23 @@ function buildReviewQueue(analysisId:string,originalText:string,currentText:stri
   });
   for(const row of summary.filter(item=>item.currentOnly>0&&item.baselineOnly>0&&["offer","price","rating","advisor_count"].includes(item.category)))drafts.push({
     priority:["offer","price","rating"].includes(row.category)?"high":"medium",category:"claim_drift",title:`Verify changed ${row.label.toLowerCase()}`,
-    detail:`Exact comparison found ${row.currentOnly} current-only and ${row.baselineOnly} baseline-only claims in the “${row.label}” category.${row.currentOnly>4||row.baselineOnly>4?" The excerpts show up to four examples from each version.":""} Check the live source before publishing or patching values.`,
+    detail:`The original and the rewrite quote different ${row.label.toLowerCase()}. Check them against your source before you publish.${row.currentOnly>4||row.baselineOnly>4?" The excerpts show up to four examples from each version.":""}`,
     claimIds:claims.filter(item=>item.category===row.category&&item.status!=="retained").slice(0,8).map(item=>item.id),
     baselineExcerpts:claims.filter(item=>item.source==="baseline"&&item.category===row.category&&item.status!=="retained").slice(0,4).map(item=>item.excerpt),
     currentExcerpts:claims.filter(item=>item.source==="current"&&item.category===row.category&&item.status!=="retained").slice(0,4).map(item=>item.excerpt),
+  });
+  // Skip sentences that an earlier card already quotes.
+  const cited=new Set(drafts.flatMap(item=>[...(item.baselineExcerpts||[]),...(item.currentExcerpts||[])]).map(normalizeComparable));
+  const isNew=(item:{sentence:string})=>!cited.has(normalizeComparable(item.sentence))&&!cited.has(normalizeComparable(excerpt(item.sentence)));
+  const values=changedValues(originalText,currentText);
+  const lost=values.lost.filter(isNew);
+  const added=values.added.filter(isNew);
+  const list=(items:typeof lost)=>[...new Set(items.map(item=>item.shown))].slice(0,6).join(", ");
+  if(lost.length||added.length)drafts.push({
+    priority:"high",category:"claim_drift",title:"Check changed numbers and dates",
+    detail:`${lost.length?`Only in the original: ${list(lost)}. `:""}${added.length?`Only in the rewrite: ${list(added)}. `:""}Check each value against your source before you publish.`,
+    baselineExcerpts:[...new Set(lost.map(item=>excerpt(item.sentence)))].slice(0,4),
+    currentExcerpts:[...new Set(added.map(item=>excerpt(item.sentence)))].slice(0,4),
   });
   for(const category of ["accuracy","social_proof"] as WorkspaceClaimCategory[]){
     const current=claims.filter(item=>item.source==="current"&&item.category===category);
@@ -390,7 +447,7 @@ function buildReviewQueue(analysisId:string,originalText:string,currentText:stri
   const offers=summary.find(item=>item.category==="offer")?.current||0;
   const trust=summary.filter(item=>["guarantee","accuracy","privacy","refund"].includes(item.category)).reduce((total,item)=>total+item.current,0);
   if(offers>=4&&offers>Math.max(1,trust)*2)drafts.push({priority:"medium",category:"balance",title:"Balance offer density with decision support",detail:`The current version contains ${offers} offer claims versus ${trust} guarantee, accuracy, privacy, and refund claims combined. Review whether users can evaluate terms as easily as promotional prices.`,claimIds:claims.filter(item=>item.source==="current"&&["offer","guarantee","accuracy","privacy","refund"].includes(item.category)).slice(0,8).map(item=>item.id)});
-  if(changeMap.wordDeltaPercent<=-25)drafts.push({priority:"low",category:"coverage",title:"Confirm the shorter version retained essential guidance",detail:`The current version is ${Math.abs(changeMap.wordDeltaPercent).toFixed(1)}% shorter by analyzed word count. Use the block map and claim gaps to verify that concision did not remove decision-critical information.`});
+  if(changeMap.wordDeltaPercent<=-25)drafts.push({priority:"low",category:"coverage",title:"Confirm the shorter version retained essential guidance",detail:`The rewrite is ${Math.abs(changeMap.wordDeltaPercent).toFixed(1)}% shorter. Check the removed lines below for details the reader needs.`});
   const priorityOrder={high:0,medium:1,low:2};
   const categoryOrder={coverage:0,claim_drift:1,verification:2,balance:3,duplicate:4};
   const reviewQueue=drafts.sort((a,b)=>priorityOrder[a.priority]-priorityOrder[b.priority]||categoryOrder[a.category]-categoryOrder[b.category]).slice(0,MAX_REVIEW_ITEMS).map((item,index)=>{

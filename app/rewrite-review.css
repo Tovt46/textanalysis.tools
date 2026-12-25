@@ -26,6 +26,7 @@
 .evidence-workspace .evidence-change-samples { margin-top:20px; }
 .evidence-workspace .evidence-empty { font-size:14px; }
 .evidence-workspace :is(button,summary,input,textarea,select):focus-visible { outline:3px solid var(--green); outline-offset:3px; }
+.evidence-workspace h2[tabindex="-1"] { scroll-margin-top:24px; }
 .evidence-workspace h2[tabindex="-1"]:focus { outline:2px solid var(--green); outline-offset:6px; }
 .evidence-workspace .evidence-table-wrap:focus-visible { outline:3px solid var(--green); }
 .evidence-workspace .evidence-export>p { font-size:14px; }
