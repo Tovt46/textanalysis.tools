@@ -194,7 +194,7 @@ test("density tracked phrases preserve raw token order and stop words in occurre
   const phrase = tracked.getByRole("button", { name: "View occurrences: seo and content", exact: true });
   await expect(tracked.locator("tbody tr").filter({
     has: page.getByRole("button", { name: "View occurrences: seo and content", exact: true }),
-  }).locator("td").nth(2)).toHaveText("2");
+  }).locator("td").nth(1)).toHaveText("2");
   await phrase.click();
   const panel = page.getByTestId("term-context-panel");
   await expect(panel.locator("mark")).toHaveText(["SEO and content", "SEO AND CONTENT"]);

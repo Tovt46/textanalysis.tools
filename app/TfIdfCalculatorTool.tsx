@@ -266,8 +266,8 @@ export default function TfIdfCalculatorTool({uiLang="en"}:{uiLang?:UiLang}){
         <div className="frequency-table-meta"><span>{formatNumber(filteredRows.length,uiLang)} {copy.matching}</span>{filteredRows.length>DISPLAY_LIMIT&&<span>{copy.showing}</span>}</div>
         <div className="table-scroll">
           <table className="frequency-table">
-            <thead><tr><th>#</th><th>{copy.term}</th><th>{copy.count}</th><th>TF</th><th>{copy.documentFrequency}</th><th>IDF</th><th>TF-IDF</th></tr></thead>
-            <tbody>{shownRows.map((row,index)=><tr key={row.term}><td>{index+1}</td><td><b>{row.term}</b></td><td>{formatNumber(row.count,uiLang)}</td><td>{row.tf.toFixed(6)}</td><td>{documentFrequencyLookup.get(row.term)??"—"}</td><td>{row.idf.toFixed(3)}</td><td>{row.tfidf.toFixed(6)}</td></tr>)}</tbody>
+            <thead><tr><th>#</th><th>{copy.term}</th><th>TF-IDF</th><th>{copy.count}</th><th>TF</th><th>{copy.documentFrequency}</th><th>IDF</th></tr></thead>
+            <tbody>{shownRows.map((row,index)=><tr key={row.term}><td>{index+1}</td><td><b>{row.term}</b></td><td>{row.tfidf.toFixed(6)}</td><td>{formatNumber(row.count,uiLang)}</td><td>{row.tf.toFixed(6)}</td><td>{documentFrequencyLookup.get(row.term)??"—"}</td><td>{row.idf.toFixed(3)}</td></tr>)}</tbody>
           </table>
         </div>
         {!filteredRows.length&&<p className="empty-filter">{copy.noMatch}</p>}

@@ -137,3 +137,28 @@ select,input[type="checkbox"],input[type="range"]{accent-color:var(--action)}
  .field input,.field select,textarea,.url-input,.frequency-toolbar input{font-size:16px}.stopword-body textarea{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+.tool-shell .top-words-card{padding:24px;max-width:560px}
+.top-words-card h3{margin:0 0 8px;font-size:15px}
+.top-words-card table{min-width:0}
+.top-words-card :is(th,td){padding:9px 0}
+.top-words-card :is(th,td):last-child{width:42%;text-align:right;white-space:nowrap}
+.top-words-card td:first-child{color:var(--ink);font:13px var(--font-geist-sans);overflow-wrap:anywhere}
+.top-words-card td:last-child{font:12px var(--font-geist-mono)}
+@media (max-width: 640px) {
+  /* Word Frequency Counter fits already: its section also has .frequency-table-card. */
+  .tool-shell .frequency-results:not(.frequency-table-card) .table-scroll table { min-width: 0; }
+  .tool-shell .frequency-results:not(.frequency-table-card) .table-scroll :is(th, td) { padding: 10px 6px; }
+  .tool-shell .frequency-results:not(.frequency-table-card) .table-scroll th { letter-spacing: .02em; }
+  .tool-shell .frequency-results:not(.frequency-table-card) .frequency-table :is(th, td):first-child { display: none; }
+  .tool-shell .frequency-results:not(.frequency-table-card) .frequency-table-card .frequency-table :is(th, td):nth-child(2) {
+    position: sticky; left: 0; z-index: 1; min-width: 92px;
+    background: var(--surface); overflow-wrap: anywhere;
+  }
+  .tool-shell .results .compact-table { padding: 12px; }
+  .tool-shell .results .compact-table table { min-width: 0; }
+  .tool-shell .results .compact-table :is(th, td) { padding: 10px 5px; }
+  .tool-shell .results .compact-table :is(th, td):first-child { display: none; }
+  .tool-shell .results .compact-table .zone { white-space: normal; }
+  .tool-shell .ab-table { min-width: 0; }
+  .tool-shell .ab-table :is(th, td) { padding: 10px 5px; overflow-wrap: anywhere; }
+}
