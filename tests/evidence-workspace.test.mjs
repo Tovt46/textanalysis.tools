@@ -330,3 +330,64 @@ test("WebMCP exposes one complete-plan action and never exposes approval",async(
   result=await tools[3].execute({patchId:result.submittedPlan[0].id,expectedRevision:1});
   assert.deepEqual(result.error.code,"HUMAN_APPROVAL_REQUIRED");
 });
+
+const UNCHANGED="Fieldnote keeps your project notes in one place. Every plan covers reports, exports and email support. You can invite teammates and share a folder with them. Notes sync between your phone and your laptop. The editor works offline and saves drafts as you type. You can import notes from a text file and tag them by project.";
+const review=(originalText,currentText)=>domain.analyzeWorkspace(domain.createAnalysisWorkspace({originalText,currentText,goal:"Check the rewrite."})).analysis;
+const reviewEdit=(before,after)=>review(`${UNCHANGED} ${before}`,`${UNCHANGED} ${after}`.trim());
+const VALUES_CARD="Check changed numbers and dates";
+
+test("rewrite review flags single changes to numbers, dates, and conditions",()=>{
+  for(const [before,after] of [
+    ["Save 20% on your first order.","Save 30% on your first order."],
+    ["We offer a 30-day guarantee.","We offer a 60-day guarantee."],
+    ["Offer ends May 5.","Offer ends June 5."],
+    ["The plan costs 50 dollars.","The plan costs 80 dollars."],
+    ["The plan costs $50 per month.","The plan costs $80 per month."],
+    ["The plan costs €19.","The plan costs €29."],
+    ["The plan includes unlimited projects.","The plan includes 10 projects."],
+    ["New customers only.",""],
+    ["Prices exclude VAT.",""],
+    ["Not available in California.",""],
+    ["Billed annually.",""],
+    ["For annual billing only.",""],
+    ["Refunds are available within 14 days.",""],
+    ["Requires a credit card.",""],
+  ]){
+    const {reviewQueue}=reviewEdit(before,after);
+    assert.ok(reviewQueue.length>0,`${before} → ${after||"(removed)"}`);
+    assert.ok(reviewQueue.some(item=>item.baselineExcerpts?.includes(before)),`${before} must be quoted`);
+  }
+});
+
+test("a removed sentence without a supported pattern is still listed among the removed lines",()=>{
+  for(const before of ["You can cancel anytime.","Priority support is included."]){
+    assert.deepEqual(reviewEdit(before,"").changeMap.removedSamples,[before]);
+  }
+});
+
+test("the same fact written differently does not raise the numbers card",()=>{
+  for(const [before,after] of [
+    ["You have 30 days to return the item. Shipping takes 5 days.","Return the item in 30 days or less. We ship in 5 days."],
+    ["We offer a 30-day guarantee on every plan.","Every plan has a guarantee of 30 days."],
+    ["Save 20% on your first order.","Your first order costs 20 percent less."],
+    ["The sale runs until May 5.","The sale runs until 5 May."],
+    ["The sale ends September 9th.","The sale ends Sept. 9."],
+    ["The plan has 1,000 messages for every user.","Every user gets 1000 messages in the plan."],
+    ["Get unlimited exports with every plan.","Every plan includes unlimited exports."],
+    ["Steps: open the app. Pick a plan. Pay.","1. Open the app.\n2. Pick a plan.\n3. Pay."],
+  ]){
+    assert.equal(review(before,after).reviewQueue.some(item=>item.title===VALUES_CARD),false,`${before} → ${after}`);
+  }
+});
+
+test("matching versions leave nothing to review and one sentence is not quoted by two cards",()=>{
+  assert.deepEqual(review(UNCHANGED,UNCHANGED).reviewQueue,[]);
+  const quoted=reviewEdit("Refunds are available within 14 days.","").reviewQueue.flatMap(item=>item.baselineExcerpts||[]);
+  assert.equal(quoted.filter(item=>item==="Refunds are available within 14 days.").length,1);
+});
+
+test("a changed paragraph shows only the sentences that changed",()=>{
+  const {changeMap}=reviewEdit("The trial lasts 14 days.","The trial lasts 7 days.");
+  assert.deepEqual(changeMap.addedSamples,["The trial lasts 7 days."]);
+  assert.deepEqual(changeMap.removedSamples,["The trial lasts 14 days."]);
+});

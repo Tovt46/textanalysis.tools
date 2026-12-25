@@ -22,7 +22,7 @@ type Analysis = {
 type Lang = TextLanguage;
 type AnalysisSettings = { language:string; focus:string; top:number; tolerance:number; keepStopwords:boolean; stopwordLists:Record<Lang,string[]> };
 type AnalysisOutput = { result:Analysis; counts?:ZipfCounts };
-type SavedResult = AnalysisOutput & { version:3; settings:AnalysisSettings; savedAt:string; label:string };
+type SavedResult = AnalysisOutput & { version:3; settings:AnalysisSettings; savedAt:string; label:string; languageDetected?:boolean };
 type ApiError = { code?:unknown; message?:unknown };
 
 const CACHE_KEY = "bow-zipf-baseline-v3";
@@ -53,6 +53,12 @@ function readVersionedAnalysis(payload:unknown):AnalysisOutput|null{
     Array.isArray(entry)&&typeof entry[0]==="string"&&Number.isSafeInteger(entry[1])&&entry[1]>0
   );
   return {result:result as unknown as Analysis,...(counts&&validEntries(counts.words)&&validEntries(counts.bigrams)?{counts:{words:counts.words,bigrams:counts.bigrams}}:{})};
+}
+
+// Result B must use the stop-word list that A was counted with, even when the language was detected.
+function withDetectedLanguage(saved:SavedResult):SavedResult{
+  if(saved.settings.language!=="auto"||!["ru","uk","en","es"].includes(saved.result.language))return saved;
+  return {...saved,languageDetected:true,settings:{...saved.settings,language:saved.result.language}};
 }
 
 function localizedApiError(payload:unknown,status:number,t:T){
@@ -182,7 +188,7 @@ function Comparison({ baseline, current, counts, onClear, t, uiLang }: { baselin
 
 export default function BowApp({ uiLang,children }: { uiLang:UiLang;children?:ReactNode }) {
   const {sourceType,setSourceType,source,setSource,loadText}=useSourceInput();
-  const [language,setLanguage]=useState("en"); const [focus,setFocus]=useState("");
+  const [language,setLanguage]=useState("auto"); const [focus,setFocus]=useState("");
   const [top,setTop]=useState(20); const [tolerance,setTolerance]=useState(2); const [keepStopwords,setKeepStopwords]=useState(false);
   const [stopwordEditorLang,setStopwordEditorLang]=useState<Lang>("en"); const [stopwordLists,setStopwordLists]=useState<Record<Lang,string>>(DEFAULT_STOPWORD_TEXT);
   const [completed,setCompleted]=useState<(AnalysisOutput&{settings:AnalysisSettings})|null>(null);
@@ -196,8 +202,9 @@ export default function BowApp({ uiLang,children }: { uiLang:UiLang;children?:Re
     const savedLists=localStorage.getItem(STOPWORDS_KEY);if(savedLists)setStopwordLists(JSON.parse(savedLists));
     const raw=localStorage.getItem(CACHE_KEY);
     if(raw){
-      const saved=JSON.parse(raw) as SavedResult;
-      if(saved.version===3&&saved.settings&&saved.result?.zoneCounts){
+      const stored=JSON.parse(raw) as SavedResult;
+      if(stored.version===3&&stored.settings&&stored.result?.zoneCounts){
+        const saved=withDetectedLanguage(stored);
         setBaseline(saved);setLanguage(saved.settings.language);setFocus(saved.settings.focus);setTop(saved.settings.top);setTolerance(saved.settings.tolerance);setKeepStopwords(saved.settings.keepStopwords);
         setStopwordLists(Object.fromEntries(Object.entries(saved.settings.stopwordLists).map(([lang,words])=>[lang,words.join(", ")])) as Record<Lang,string>);
         if(saved.settings.language!=="auto")setStopwordEditorLang(saved.settings.language as Lang);
@@ -243,7 +250,7 @@ export default function BowApp({ uiLang,children }: { uiLang:UiLang;children?:Re
   function resetStopwords(){updateStopwords(DEFAULT_STOPWORD_TEXT[stopwordEditorLang]);}
   function saveA(){
     if(!completed)return;
-    const saved:SavedResult={version:3,...completed,savedAt:new Date().toISOString(),label:t("analysisLabel",{count:completed.result.tokenCount})};
+    const saved=withDetectedLanguage({version:3,...completed,savedAt:new Date().toISOString(),label:t("analysisLabel",{count:completed.result.tokenCount})});
     try{localStorage.setItem(CACHE_KEY,JSON.stringify(saved));}
     catch{
       // Keep the full comparison in this tab when only the top rows fit on disk.
@@ -251,9 +258,9 @@ export default function BowApp({ uiLang,children }: { uiLang:UiLang;children?:Re
       catch{setError(t("cacheFailed"));return;}
     }
     trackEvent("comparison_result_saved",{tool:"bow_analyzer",word_count:completed.result.tokenCount});
-    setBaseline(saved);invalidateResult();setSource("");window.scrollTo({top:0,behavior:"smooth"});
+    setBaseline(saved);setLanguage(saved.settings.language);invalidateResult();setSource("");window.scrollTo({top:0,behavior:"smooth"});
   }
-  function clearA(){cancel();setBaseline(null);localStorage.removeItem(CACHE_KEY);}
+  function clearA(){cancel();if(baseline?.languageDetected)setLanguage("auto");setBaseline(null);localStorage.removeItem(CACHE_KEY);}
   function loadExample(example:ToolExample){
     invalidateResult();loadText(example.sources[0]);
     if(!baseline){setFocus(example.focus);setLanguage(uiLang);setStopwordEditorLang(uiLang);}
@@ -295,6 +302,7 @@ export default function BowApp({ uiLang,children }: { uiLang:UiLang;children?:Re
         <Metric label={t("metricAbove")} value={String(result.zoneCounts.above)} explanation={t("metricAboveHelp")}/>
       </div>
       <div className="plain-summary"><h3>{t("meaning")}</h3><ol>{result.notes.slice(0,3).map((note,i)=><li key={note}><span>{i+1}</span><p>{note}</p></li>)}</ol></div>
+      <div className="table-card top-words-card"><h3 id="top-words-title">{t("topWords")}</h3><table aria-labelledby="top-words-title"><thead><tr><th>{t("word")}</th><th>{t("inText")}</th></tr></thead><tbody>{result.rows.slice(0,10).map(row=><tr key={row.rank}><td><b>{row.term}</b></td><td>×{row.actualCount} · {((row.actualCount/result.tokenCount)*100).toFixed(2)}%</td></tr>)}</tbody></table></div>
       <details className="details-block"><summary>{t("details")} <span>{t("detailsSub")}</span></summary><ZoneGuide tolerance={completed.settings.tolerance} t={t}/><div className="details-content"><article className="chart-card"><div className="card-title"><div><p>{t("distribution")}</p><h3>{t("chartTitle")}</h3></div><div className="legend"><span className="actual">{t("fact")}</span><span className="expected">{t("model")}</span></div></div><ZipfChart rows={result.rows} t={t}/><p className="chart-note">{t("chartNote")}</p></article><div className="table-card compact-table"><table><thead><tr><th>{t("rank")}</th><th>{t("word")}</th><th>{t("inText")}</th><th>{t("byModel")}</th><th>{t("statusLabel")}</th></tr></thead><tbody>{result.rows.map(row=><tr key={row.rank}><td>{row.rank}</td><td><b>{row.term}</b></td><td><span className="frequency-value"><b>×{row.actualCount}</b><small>{((row.actualCount/result.tokenCount)*100).toFixed(2)}%</small></span></td><td>{row.expectedCount.toFixed(1)}</td><td><ZoneBadge zone={row.zone} t={t}/></td></tr>)}</tbody></table></div></div></details>
     </section>}
 

@@ -25,7 +25,7 @@ type SortKey="term"|"count"|"percentage"|"per1000";
 type SortDirection="asc"|"desc";
 type LockedSettings={language:"auto"|TextLanguage;keepStopwords:boolean;trackedKeywords:string;stopwordLists:Record<TextLanguage,string[]>};
 type AnalyzedSource={text:string;options:ContextIndexOptions;settings:LockedSettings};
-type Baseline={label:string;source:AnalyzedSource};
+type Baseline={label:string;source:AnalyzedSource;languageDetected:boolean};
 
 const STOPWORDS_KEY="bow-zipf-stopwords-v1";
 const DISPLAY_LIMIT=500;
@@ -161,12 +161,15 @@ export default function KeywordDensityTool({uiLang="en"}:{uiLang?:UiLang}){
   function resetStopwords(){updateStopwords(DEFAULT_STOPWORD_TEXT[editorLanguage]);}
   function saveAsA(){
     if(!result||!analyzedSource)return;
-    setBaseline({label:`${copy.labelA} · ${formatNumber(result.wordCount,uiLang)} ${copy.labelWords}`,source:analyzedSource});
+    // Result B must use the stop-word list that A was counted with, even when the language was detected.
+    const languageDetected=analyzedSource.settings.language==="auto";
+    setBaseline({label:`${copy.labelA} · ${formatNumber(result.wordCount,uiLang)} ${copy.labelWords}`,languageDetected,source:{...analyzedSource,settings:{...analyzedSource.settings,language:result.language}}});
+    setLanguage(result.language);
     invalidateResult();pageSource.clear();setSource("");
     trackEvent("comparison_result_saved",{tool:"keyword_density_checker",word_count:result.wordCount});
     window.scrollTo({top:0,behavior:"smooth"});
   }
-  function clearBaseline(){invalidateResult();setBaseline(null);}
+  function clearBaseline(){invalidateResult();if(baseline?.languageDetected)setLanguage("auto");setBaseline(null);}
   function changeSort(value:SortKey){
     if(value===sortKey)setSortDirection(current=>current==="asc"?"desc":"asc");
     else{setSortKey(value);setSortDirection(value==="term"?"asc":"desc");}
@@ -225,7 +228,7 @@ export default function KeywordDensityTool({uiLang="en"}:{uiLang?:UiLang}){
       <div className="density-warning"><b>{copy.warning}</b><p>{copy.warningText}</p></div>
       <div className="frequency-metrics"><div><span>{copy.totalWords}</span><strong>{formatNumber(result.wordCount,uiLang)}</strong><small>{copy.totalWordsNote}</small></div><div><span>{copy.visible}</span><strong>{formatNumber(result.vocabularySize,uiLang)}</strong><small>{copy.visibleNote}</small></div><div><span>{copy.trackedCount}</span><strong>{formatNumber(result.trackedKeywords.length,uiLang)}</strong><small>{copy.trackedNote}</small></div></div>
 
-      {activeTracked.length>0&&<div className="tracked-density-card"><div><p className="section-number">{copy.trackedEye}</p><h3>{copy.trackedTitle}</h3></div><div className="table-scroll"><table><thead><tr><th>{copy.keyword}</th><th>{copy.wordCount}</th><th>{copy.count}</th><th>{copy.percentage}</th><th>{copy.per1000}</th></tr></thead><tbody>{activeTracked.map(row=><tr key={row.term}><td><ContextTermButton term={row.term} selected={selectedTerm===row.term} panelId="density-contexts" locale={uiLang} onSelect={()=>openContexts(row.term)}/></td><td>{row.n}</td><td>{row.count}</td><td>{row.percentage.toFixed(row.percentage<.1?3:2)}%</td><td>{row.per1000.toFixed(row.per1000<1?2:1)}</td></tr>)}</tbody></table></div></div>}
+      {activeTracked.length>0&&<div className="tracked-density-card"><div><p className="section-number">{copy.trackedEye}</p><h3>{copy.trackedTitle}</h3></div><div className="table-scroll"><table><thead><tr><th>{copy.keyword}</th><th>{copy.count}</th><th>{copy.percentage}</th><th>{copy.per1000}</th><th>{copy.wordCount}</th></tr></thead><tbody>{activeTracked.map(row=><tr key={row.term}><td><ContextTermButton term={row.term} selected={selectedTerm===row.term} panelId="density-contexts" locale={uiLang} onSelect={()=>openContexts(row.term)}/></td><td>{row.count}</td><td>{row.percentage.toFixed(row.percentage<.1?3:2)}%</td><td>{row.per1000.toFixed(row.per1000<1?2:1)}</td><td>{row.n}</td></tr>)}</tbody></table></div></div>}
 
       {baseline&&<div className="density-comparison"><div className="density-comparison-head"><div><p className="section-number">{copy.compareEye}</p><h3>{copy.compareTitle}</h3></div><p>{copy.compareHelp}</p></div><div className="table-scroll"><table><thead><tr><th>{copy.term}</th><th>A</th><th>B</th><th>{copy.difference}</th></tr></thead><tbody>{(comparison?.[ngramSize]??[]).slice(0,30).map(row=><tr key={row.term}><td><ContextTermButton term={row.term} selected={selectedTerm===row.term} panelId="density-contexts" locale={uiLang} onSelect={()=>openContexts(row.term)}/></td><td>{row.countA} · {(100*row.shareA).toFixed(2)}%</td><td>{row.countB} · {(100*row.shareB).toFixed(2)}%</td><td><span className={row.shareDelta>0?"delta-up":row.shareDelta<0?"delta-down":"delta-flat"}>{row.shareDelta>0?"+":""}{(100*row.shareDelta).toFixed(2)} p.p.</span></td></tr>)}</tbody></table></div></div>}
 

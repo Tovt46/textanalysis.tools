@@ -51,6 +51,11 @@ select,input[type="checkbox"],input[type="range"]{accent-color:var(--action)}
 .article-hero h1,.tools-directory-hero h1{font-size:clamp(44px,5.3vw,76px);line-height:1.02;letter-spacing:-.055em}
 .article-hero{padding-top:60px}.article-hero .breadcrumbs{margin-bottom:30px}.article-deck{font-size:18px;color:var(--muted)}
 .article-body h2{font-size:clamp(28px,3vw,40px);line-height:1.15}.article-body section{margin-bottom:60px}
+/* Tailwind resets paragraph margins and link styles. Bring both back for running text, not for grid cells or cards. */
+.article-body section>p+p,.article-body>p+p,.tool-explainer section>p+p{margin-top:1em}
+.article-body :is(p,li) a:not([class]),.tool-explainer :is(p,li) a:not([class]){color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+/* Pages without a table of contents keep the reading column. */
+.article-layout-single{grid-template-columns:minmax(0,760px)}
 .article-toc{border-radius:8px}.article-final-cta,.tool-next-links{background:var(--surface);border:1px solid var(--line);border-radius:9px}
 .article-final-cta a,.tool-next-links>div>a{background:var(--action);color:var(--action-ink);border-radius:6px}
 .api-code,.vector-code{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px}
@@ -105,6 +110,7 @@ select,input[type="checkbox"],input[type="range"]{accent-color:var(--action)}
 .apply-button{background:var(--action);color:var(--action-ink);border-color:var(--action)}
 /* Shared settings must adapt even when a tool is opened directly. */
 @media(min-width:851px) and (max-width:1360px){.tool-shell .comparison-settings-card{grid-template-columns:repeat(2,minmax(0,1fr))}.tool-shell .comparison-settings-copy,.tool-shell .comparison-submit{grid-column:1/-1}}
+@media(max-width:560px){.comparison-settings-card{grid-template-columns:minmax(0,1fr)}.comparison-settings-card select{width:100%;min-width:0}}
 @media(max-width:1150px){
  .site-header{gap:18px}.site-header .site-nav{gap:16px}.site-header .brand{font-size:17px}.header-tools{gap:8px}
  .workspace-sidebar{width:202px;flex-basis:202px;padding-inline:9px}.workspace-sidebar>.brand{font-size:14px}.workspace-tool-nav>a{font-size:11px}
@@ -131,3 +137,28 @@ select,input[type="checkbox"],input[type="range"]{accent-color:var(--action)}
  .field input,.field select,textarea,.url-input,.frequency-toolbar input{font-size:16px}.stopword-body textarea{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+.tool-shell .top-words-card{padding:24px;max-width:560px}
+.top-words-card h3{margin:0 0 8px;font-size:15px}
+.top-words-card table{min-width:0}
+.top-words-card :is(th,td){padding:9px 0}
+.top-words-card :is(th,td):last-child{width:42%;text-align:right;white-space:nowrap}
+.top-words-card td:first-child{color:var(--ink);font:13px var(--font-geist-sans);overflow-wrap:anywhere}
+.top-words-card td:last-child{font:12px var(--font-geist-mono)}
+@media (max-width: 640px) {
+  /* Word Frequency Counter fits already: its section also has .frequency-table-card. */
+  .tool-shell .frequency-results:not(.frequency-table-card) .table-scroll table { min-width: 0; }
+  .tool-shell .frequency-results:not(.frequency-table-card) .table-scroll :is(th, td) { padding: 10px 6px; }
+  .tool-shell .frequency-results:not(.frequency-table-card) .table-scroll th { letter-spacing: .02em; }
+  .tool-shell .frequency-results:not(.frequency-table-card) .frequency-table :is(th, td):first-child { display: none; }
+  .tool-shell .frequency-results:not(.frequency-table-card) .frequency-table-card .frequency-table :is(th, td):nth-child(2) {
+    position: sticky; left: 0; z-index: 1; min-width: 92px;
+    background: var(--surface); overflow-wrap: anywhere;
+  }
+  .tool-shell .results .compact-table { padding: 12px; }
+  .tool-shell .results .compact-table table { min-width: 0; }
+  .tool-shell .results .compact-table :is(th, td) { padding: 10px 5px; }
+  .tool-shell .results .compact-table :is(th, td):first-child { display: none; }
+  .tool-shell .results .compact-table .zone { white-space: normal; }
+  .tool-shell .ab-table { min-width: 0; }
+  .tool-shell .ab-table :is(th, td) { padding: 10px 5px; overflow-wrap: anywhere; }
+}

@@ -59,6 +59,7 @@ export default function EvidenceWorkspace({experience="workspace"}:{experience?:
   const workspaceRef=useRef<EvidenceWorkspaceState|null>(null);
   const focusDraftOnMount=useRef(false);
   const resultHeadingRef=useRef<HTMLHeadingElement>(null);
+  const resultsRequested=useRef(false);
   const [storageWarning,setStorageWarning]=useState("");
   const [entryNotice,setEntryNotice]=useState<"example"|"own"|null>(null);
   const [message,setMessage]=useState("");
@@ -90,6 +91,15 @@ export default function EvidenceWorkspace({experience="workspace"}:{experience?:
     return next;
   },[storageKey]);
 
+  // Focus alone leaves the first card below the fold, so bring the heading to the top as well.
+  useEffect(()=>{
+    const heading=resultHeadingRef.current;
+    if(!workspace||!heading||!resultsRequested.current)return;
+    resultsRequested.current=false;
+    heading.scrollIntoView({block:"start"});
+    heading.focus({preventScroll:true});
+  },[workspace]);
+
   const requireWorkspace=useCallback(()=>{
     if(!workspaceRef.current)throw new Error("Create a workspace first.");
     return workspaceRef.current;
@@ -118,14 +128,21 @@ export default function EvidenceWorkspace({experience="workspace"}:{experience?:
         try{sessionStorage.removeItem(storageKey);}catch{/* Storage may be disabled. */}
       }
       const entry=new URLSearchParams(window.location.search);
-      if(restored){
-        commit(restored);
-        const untouchedExample=restored.originalText===REWRITE_EXAMPLE.originalText&&restored.currentText===REWRITE_EXAMPLE.currentText&&!restored.findings.length&&!restored.patches.length;
-        if(entry.get("example")==="rewrite"&&!untouchedExample)setEntryNotice("example");
-        else if(entry.get("mode")==="own")setEntryNotice("own");setMessage("Restored your saved review. Continue it, or use Edit these texts to run a fresh comparison with the current checks.");
-      }else if(new URLSearchParams(window.location.search).get("example")==="rewrite"){
+      const wantsExample=entry.get("example")==="rewrite";
+      const wantsOwnTexts=entry.get("mode")==="own";
+      const untouchedExample=restored?.originalText===REWRITE_EXAMPLE.originalText&&restored.currentText===REWRITE_EXAMPLE.currentText&&!restored.findings.length&&!restored.patches.length;
+      if(wantsExample&&(!restored||untouchedExample)){
+        resultsRequested.current=true;
         commit(analyzeWorkspace(createAnalysisWorkspace(REWRITE_EXAMPLE)));
         setMessage("Example loaded: review the changed price, missing billing condition, and lost product term below.");
+      }else if(wantsOwnTexts&&untouchedExample){
+        // The example holds nothing of the reader's, so open the empty form they asked for.
+        try{sessionStorage.removeItem(storageKey);}catch{/* Storage may be disabled. */}
+      }else if(restored){
+        commit(restored);
+        if(wantsExample)setEntryNotice("example");
+        else if(wantsOwnTexts)setEntryNotice("own");
+        setMessage("Restored your saved review. Continue it, or use Edit these texts to run a fresh comparison with the current checks.");
       }
     });
     const modelContext=document.modelContext;
@@ -149,7 +166,7 @@ export default function EvidenceWorkspace({experience="workspace"}:{experience?:
     catch(reason){setError(reason instanceof Error?reason.message:"The action could not be completed.");setMessage("");}
   };
 
-  const focusResults=()=>requestAnimationFrame(()=>resultHeadingRef.current?.focus());
+  const focusResults=()=>{resultsRequested.current=true;};
   const compare=()=>run(()=>{
     if(!currentVersion.trim())throw new Error("Paste the rewritten text so the two versions can be compared.");
     commit(analyzeWorkspace(createAnalysisWorkspace({originalText,currentText:currentVersion,goal:goal.trim()||DEFAULT_REWRITE_GOAL,focusTerms:focusInput})));
@@ -219,6 +236,12 @@ export default function EvidenceWorkspace({experience="workspace"}:{experience?:
   const cleanupReviewItems=analysis?.reviewQueue.filter(item=>item.category==="duplicate")||[];
   const agentPlanPatches=workspace?.patches.filter(item=>item.baseRevision===workspace.revision&&item.recommendationKind&&(item.status==="proposed"||item.status==="approved"))||[];
   const agentPlanReady=agentPlanPatches.length>=3;
+  const versionsMatch=workspace?.originalText.trim()===workspace?.currentText.trim();
+  const quietResult=versionsMatch
+    ?`The two versions match. ${cleanupReviewItems.length?"Only the exact duplicates below are left to check.":"There is nothing to review."}`
+    :analysis?.changeMap.addedSamples.length||analysis?.changeMap.removedSamples.length
+      ?"We did not recognize a price or condition change, but the text did change. Read the added and removed lines below before you publish."
+      :"Every sentence appears in both versions. Check the order, repeats, and punctuation before you publish.";
   const isExample=workspace?.originalText===REWRITE_EXAMPLE.originalText&&workspace?.goal===REWRITE_EXAMPLE.goal;
 
   return <section className="evidence-workspace" data-testid="evidence-workspace" data-experience={experience}>
@@ -263,14 +286,14 @@ export default function EvidenceWorkspace({experience="workspace"}:{experience?:
           <p className="evidence-intro">{isRewrite?<>Compare each <strong>Original</strong> and <strong>Rewrite</strong> pair. <strong>HIGH / MEDIUM / LOW</strong> indicate review priority. <strong>No exact match</strong> means the wording was not found; the meaning may still be present. Check claims against your source.</>:"These are text changes to check, not a fact check. A removed phrase may have been reworded. Compare the excerpts and verify claims against your source."}</p>
           <div className="evidence-subsection-head"><div><span>EVIDENCE QUEUE</span><h3>Check these changes</h3></div><small>Evidence-bound · no automatic edits</small></div>
           {analysis.reviewQueue.length<analysis.totalReviewItems&&<p>Showing the {analysis.reviewQueue.length} highest-priority checks of {analysis.totalReviewItems}.</p>}
-          {!substantiveReviewItems.length?<p className="evidence-empty">No supported patterns were flagged. Check the version excerpts too; this does not prove that every meaning or fact was preserved.</p>:<div className="evidence-review-list" data-testid="review-queue">{substantiveReviewItems.map(item=>{
+          {!substantiveReviewItems.length?<p className="evidence-empty">{quietResult}</p>:<div className="evidence-review-list" data-testid="review-queue">{substantiveReviewItems.map(item=>{
             const queued=queuedFindingTitles.has(item.title);
             return <article key={item.id} data-priority={item.priority} data-testid="review-item"><div><span>{item.priority.toUpperCase()} · {item.category.replaceAll("_"," ")}</span><h3>{item.title}</h3></div><ReviewEvidence item={item}/><button type="button" className="secondary-button" disabled={queued} onClick={()=>queueReviewItem(item)}>{queued?"Note added":"Add evidence note"}</button></article>;
           })}</div>}
 
           <div className="evidence-change-samples">
-            <div><span>ADDED OR REWRITTEN</span>{analysis.changeMap.addedSamples.length?<ul>{analysis.changeMap.addedSamples.map((item,index)=><li key={`${index}-${item}`}>{item}</li>)}</ul>:<p>No unmatched current blocks.</p>}</div>
-            <div><span>REMOVED OR REWRITTEN</span>{analysis.changeMap.removedSamples.length?<ul>{analysis.changeMap.removedSamples.map((item,index)=><li key={`${index}-${item}`}>{item}</li>)}</ul>:<p>No unmatched baseline blocks.</p>}</div>
+            <div><span>ADDED OR REWRITTEN</span>{analysis.changeMap.addedSamples.length?<ul>{analysis.changeMap.addedSamples.map((item,index)=><li key={`${index}-${item}`}>{item}</li>)}</ul>:<p>No added or rewritten sentences.</p>}</div>
+            <div><span>REMOVED OR REWRITTEN</span>{analysis.changeMap.removedSamples.length?<ul>{analysis.changeMap.removedSamples.map((item,index)=><li key={`${index}-${item}`}>{item}</li>)}</ul>:<p>No removed or rewritten sentences.</p>}</div>
           </div>
 
           {cleanupReviewItems.length>0&&<details className="evidence-cleanup"><summary>Quick cleanup · {cleanupReviewItems.length} exact duplicate{cleanupReviewItems.length===1?"":"s"}</summary><div className="evidence-review-list">{cleanupReviewItems.map(item=>{

@@ -27,7 +27,7 @@ const schema={
   description,
   inLanguage:"en",
   datePublished:"2026-07-20",
-  dateModified:"2026-07-23",
+  dateModified:"2026-12-25",
   mainEntityOfPage:`${SITE_URL}${path}`,
   publisher:{"@type":"Organization",name:SITE_NAME},
 };
@@ -40,7 +40,7 @@ export default function BagOfWordsVsWord2VecPage(){
 
     <article>
       <div className="article-hero">
-        <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/bag-of-words-model">Bag of Words model</Link><span>/</span><span>BoW vs Word2Vec</span></nav>
+        <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/guides">Guides</Link><span>/</span><span>BoW vs Word2Vec</span></nav>
         <p className="eyebrow">NLP COMPARISON · PRACTICAL GUIDE</p>
         <h1>Bag of Words vs Word2Vec: What’s the Difference?</h1>
         <p className="article-deck"><strong>Bag of Words</strong> represents a document with visible word counts. <strong>Word2Vec</strong> learns a dense vector for each word from its surrounding context. One is simple and directly interpretable; the other captures semantic relationships between words.</p>
@@ -98,7 +98,7 @@ export default function BagOfWordsVsWord2VecPage(){
               <div><h3>Skip-gram</h3><p>Uses a target word to predict nearby context words. The resulting training task also produces useful embeddings.</p></div>
             </div>
             <h3>“Word to vector” and “word to vec”</h3>
-            <p><em>Word to vector</em> is a plain-language description of mapping words to numerical vectors. <em>Word2Vec</em> is the name of a specific family of algorithms. People also search for “word to vec,” but that spelling usually refers to Word2Vec rather than a separate method. One-hot vectors, Word2Vec, GloVe, FastText, and contextual embeddings all turn words or tokens into vectors in different ways.</p>
+            <p><em>Word to vector</em> is a plain-language description of mapping words to numerical vectors. <em>Word2Vec</em> is the name of a specific family of algorithms. “Word to vec” is another spelling of Word2Vec, not a separate method. One-hot vectors, Word2Vec, GloVe, FastText, and contextual embeddings all turn words or tokens into vectors in different ways.</p>
           </section>
 
           <section id="example">

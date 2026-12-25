@@ -1,4 +1,4 @@
-import { cleanAnalysisText, tokenizeAnalysisTerms } from "./analyze";
+import { cleanAnalysisText, normalizeForTokens, tokenizeAnalysisTerms, WORD_PATTERN } from "./analyze";
 import { DEFAULT_STOPWORD_LISTS, type TextLanguage } from "./stopwords";
 
 export type ContextIndexOptions = {
@@ -46,7 +46,7 @@ function normalizedWithOffsets(text: string) {
   // A grapheme may expand (ﬃ → ffi) or compose (e + ◌́ → é). Every
   // normalized character retains the complete source grapheme's span.
   for (const { segment, index } of graphemes.segment(text)) {
-    const normalized = segment.normalize("NFKC").toLowerCase().replaceAll("’", "'");
+    const normalized = normalizeForTokens(segment);
     parts.push(normalized);
     for (let position = 0; position < normalized.length; position += 1) {
       starts.push(index);
@@ -70,7 +70,7 @@ export function buildContextIndex(rawText: string, options: ContextIndexOptions)
   const { normalized, starts, ends } = normalizedWithOffsets(text);
   const tokens: ContextToken[] = [];
 
-  for (const match of normalized.matchAll(/[a-záéíóúüñа-яёіїєґ0-9']+/gi)) {
+  for (const match of normalized.matchAll(WORD_PATTERN)) {
     // Use the analysis tokenizer for trimming and length/number rules.
     const [term] = tokenizeAnalysisTerms(match[0], tokenization);
     if (!term || (!keepStopwords && stopwords.has(term))) continue;

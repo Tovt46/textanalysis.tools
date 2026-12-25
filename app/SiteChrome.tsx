@@ -40,7 +40,7 @@ export function SiteBrand({locale}:{locale:UiLang}){
   return <a className="brand" href={ROOT_LANGUAGE_PATHS[locale]} aria-label={`textanalysis.tools — ${LABELS[locale].home}`}><BrandSymbol/><span className="brand-wordmark">textanalysis<span className="brand-dot">.</span>tools</span></a>;
 }
 
-export function SiteHeader({locale,active,languagePaths=ROOT_LANGUAGE_PATHS}:{locale:UiLang;active:ActiveNav;languagePaths?:LanguagePaths}){
+export function SiteHeader({locale,active,languagePaths=ROOT_LANGUAGE_PATHS}:{locale:UiLang;active?:ActiveNav;languagePaths?:LanguagePaths}){
   const labels=LABELS[locale];
   return <header className="topbar site-header">
     <SiteBrand locale={locale}/>
@@ -51,8 +51,10 @@ export function SiteHeader({locale,active,languagePaths=ROOT_LANGUAGE_PATHS}:{lo
 
 export function SiteFooter({locale}:{locale:UiLang}){
   const labels=LABELS[locale];
+  // These pages exist only in English.
+  const english=locale==="en"?"":" (EN)";
   return <footer className="site-footer">
     <div className="site-footer-brand"><SiteBrand locale={locale}/><p>{labels.privacy}</p></div>
-    <div className="site-footer-links"><nav className="site-footer-nav" aria-label={labels.navigation}>{navItems(locale).map(item=><a key={item.key} href={item.href}>{item.label}</a>)}</nav><nav className="site-footer-utility" aria-label={labels.resources}><a href={localizedPath(locale,"/cli")}>CLI</a><a href={localizedPath(locale,"/agents")}>{labels.agents}</a><a href="/about">About</a><a href="/contact">Contact</a><a href="mailto:alextovt2@gmail.com">Email</a><a href="/privacy">Privacy</a><a href="/openapi.json">OpenAPI</a><a href="/llms.txt">llms.txt</a><a href="/sitemap.xml">{labels.sitemap}</a></nav></div>
+    <div className="site-footer-links"><nav className="site-footer-nav" aria-label={labels.navigation}>{navItems(locale).map(item=><a key={item.key} href={item.href}>{item.label}</a>)}</nav><nav className="site-footer-utility" aria-label={labels.resources}><a href={localizedPath(locale,"/cli")}>CLI</a><a href="/about" hrefLang="en">About{english}</a><a href="/contact" hrefLang="en">Contact{english}</a><a href="mailto:alextovt2@gmail.com">Email</a><a href="/privacy" hrefLang="en">Privacy{english}</a><a href="/openapi.json">OpenAPI</a><a href="/llms.txt">llms.txt</a><a href="/sitemap.xml">{labels.sitemap}</a></nav></div>
   </footer>;
 }

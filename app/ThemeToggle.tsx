@@ -7,6 +7,13 @@ const THEME_KEY="textanalysis-theme-v1";
 const LABELS:Record<UiLang,[string,string]>={en:["Switch to light theme","Switch to dark theme"],ru:["Включить светлую тему","Включить тёмную тему"],uk:["Увімкнути світлу тему","Увімкнути темну тему"],es:["Activar tema claro","Activar tema oscuro"]};
 
 function subscribe(notify:()=>void){
+  // A translated 404 page is rendered in the browser, where the ThemeInit script does not run.
+  if(!document.documentElement.dataset.theme){
+    let saved:string|null=null;
+    try{saved=localStorage.getItem(THEME_KEY);}catch{}
+    document.documentElement.dataset.theme=saved==="light"?"light":"dark";
+    notify();
+  }
   function stored(event:StorageEvent){
     if(event.key!==THEME_KEY)return;
     document.documentElement.dataset.theme=event.newValue==="light"?"light":"dark";

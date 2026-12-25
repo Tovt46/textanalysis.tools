@@ -434,7 +434,7 @@ test("renders the standalone text comparison with canonical metadata and two inp
   const html=await response.text();
   assert.match(html,/<title>Free Text Comparison Tool for Word Frequency Changes<\/title>/i);
   assert.match(html,/rel="canonical" href="https:\/\/textanalysis\.tools\/tools\/text-analysis-comparison"/i);
-  assert.match(html,/<h1>Compare two texts word by word<\/h1>/i);
+  assert.match(html,/<h1>Compare word frequency in two texts<\/h1>/i);
   assert.match(html,/aria-label="Original text"/i);
   assert.match(html,/aria-label="Updated text"/i);
   assert.match(html,/<h2>Does this comparison check similarity or plagiarism\?<\/h2>/i);
@@ -876,7 +876,7 @@ test("renders every tool with complete Russian, Ukrainian, and Spanish UI locali
     ["word-frequency-counter","Счётчик частотности слов","Лічильник частотності слів","Contador de frecuencia de palabras"],
     ["keyword-density-checker","Анализатор плотности ключей","Аналізатор щільності ключів","Analizador de densidad de palabras clave"],
     ["bag-of-words-analyzer","Бесплатный Bag of Words SEO-анализатор","Безкоштовний Bag of Words SEO-аналізатор","Analizador Bag of Words"],
-    ["text-analysis-comparison","Сравните два текста слово за словом","Порівняйте два тексти слово за словом","Compara dos textos palabra por palabra"],
+    ["text-analysis-comparison","Сравните частотность слов в двух текстах","Порівняйте частотність слів у двох текстах","Compara la frecuencia de palabras en dos textos"],
     ["ngram-analyzer","Анализатор N-грамм","Аналізатор N-грам","Analizador de N-gramas"],
     ["bag-of-words-generator","Генератор Bag of Words","Генератор Bag of Words","Generador Bag of Words"],
     ["tf-idf-calculator","Калькулятор TF-IDF","Калькулятор TF-IDF","Calculadora TF-IDF"],

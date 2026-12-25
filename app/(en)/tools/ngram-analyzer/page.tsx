@@ -42,7 +42,7 @@ export default function NgramAnalyzerPage(){
         <h2>Choose n and filtering according to your analysis goal</h2>
         <div className="feature-list">
           <div><h3>N-gram size</h3><p>Use n=1 for lexical repetition, n=2 for short phrases, and n=3+ for more specific linguistic patterns.</p></div>
-          <div><h3>Stop words</h3><p>Turn off stop words to focus on content-bearing phrase fragments and reduce repeated filler phrases.</p></div>
+          <div><h3>Stop words</h3><p>Leave “Keep stop words” off to hide phrases made only of words such as “of the.”</p></div>
           <div><h3>Minimum count filter</h3><p>Filter out one-off windows to keep long outputs usable while exporting every returned row.</p></div>
           <div><h3>Local vs URL mode</h3><p>Text mode runs immediately in-browser; URL mode fetches readable webpage text and applies the same calculations.</p></div>
         </div>

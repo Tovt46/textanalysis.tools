@@ -30,7 +30,7 @@ export default function CosineSimilarityForTextPage(){
     <SiteHeader locale="en" active="guide" languagePaths={languagePaths(path)}/>
     <article>
       <div className="article-hero">
-        <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><span>Cosine similarity for text</span></nav>
+        <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/guides">Guides</Link><span>/</span><span>Cosine similarity for text</span></nav>
         <p className="eyebrow">DOCUMENT SIMILARITY · EXPLAINABLE VECTORS</p>
         <h1>Cosine Similarity for Text</h1>
         <p className="article-deck">Cosine similarity compares the direction of two numeric vectors rather than their raw size. For text, those vectors can contain word frequencies or TF-IDF weights. The score is easy to calculate, but its meaning depends completely on how the vectors were built.</p>

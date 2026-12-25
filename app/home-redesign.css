@@ -254,3 +254,12 @@
 @media (prefers-reduced-motion:reduce) {
   .redesign-home .rh-button,.redesign-home .rh-tool-card { transition:none; }
 }
+@media (max-width: 600px) {
+  .redesign-home :is(.rh-tool-card, .rh-method-grid, .rh-guide-grid) p { font-size: 14px; }
+  .redesign-home :is(.rh-eyebrow, .rh-quiet-link, .home-hero-tagline, .rh-rewrite-language, .rh-tool-meta,
+    .rh-facts span, .rh-facts > p, .rh-agent-link small, .rh-code-tabs > button, .rh-code-bottom, .rh-code-bottom > *,
+    .rh-method-grid article > span, .rh-guide-grid > a > span, .rh-demo-caption h2, .rh-demo-footnotes,
+    .rh-demo-footnotes b, .rh-demo-footnotes span) { font-size: 12px; }
+  .redesign-home .rh-hero-actions .rh-quiet-link,
+  .redesign-home .rh-guides .rh-quiet-link { font-size: 12px; }
+}
