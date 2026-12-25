@@ -3,7 +3,7 @@ import {createRequire} from "node:module";
 import {dirname,join,resolve} from "node:path";
 import {fileURLToPath} from "node:url";
 
-const supportedVersion="16.4.6";
+const supportedVersion="16.5.3";
 const original=`            const varyHeader = routeModule.getVaryHeader(resolvedPathname, interceptionRoutePatterns);
             res.setHeader('Vary', varyHeader);`;
 const patched=`            const varyHeader = routeModule.getVaryHeader(resolvedPathname, interceptionRoutePatterns);

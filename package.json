@@ -37,7 +37,7 @@
   },
   "dependencies": {
     "drizzle-orm": "0.45.2",
-    "next": "16.4.6",
+    "next": "16.5.3",
     "parse5": "^8.0.1",
     "react": "19.2.8",
     "react-dom": "19.2.8",
@@ -54,7 +54,7 @@
     "drizzle-kit": "0.31.10",
     "esbuild": "0.28.1",
     "eslint": "9.39.4",
-    "eslint-config-next": "16.4.6",
+    "eslint-config-next": "16.5.3",
     "fast-glob": "file:packages/next-lint-glob",
     "postcss": "8.5.32",
     "tailwindcss": "4.2.1",
@@ -65,7 +65,7 @@
   "overrides": {
     "esbuild": "0.28.1",
     "postcss": "8.5.32",
-    "sharp": "0.35.5",
+    "sharp": "0.35.6",
     "@next/eslint-plugin-next": {
       "fast-glob": "$fast-glob"
     },
